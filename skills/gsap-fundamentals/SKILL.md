@@ -53,16 +53,6 @@ Create intentional, deterministic animation sequences with clear ownership, pred
 - Keep timelines controllable and avoid deeply nested callbacks when labels and timeline composition are clearer.
 - Do not create an animation merely to make an interface appear more sophisticated.
 
-## Common failure modes
-
-- Creating animations during render.
-- Forgetting revert() or equivalent teardown.
-- Registering plugins repeatedly in component render paths.
-- Using global selectors in repeated components.
-- Leaving from() animations in a hidden or transformed state after an interrupted lifecycle.
-- Using a timeline for a simple CSS hover state.
-- Assuming zero duration alone makes a complex interaction accessible.
-
 ## Common AI failure mode
 
 **Failure:** An agent creates GSAP animations outside the owning component or page lifecycle, leaving duplicate timelines, stale targets, or active callbacks after a component is remounted or removed.
