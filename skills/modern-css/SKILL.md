@@ -58,6 +58,20 @@ Use platform CSS capabilities to create maintainable, resilient styles without u
 - Do not add browser-specific hacks without a documented support requirement.
 - Do not assume the newest CSS feature is supported by every target browser; check compatibility against the project's support policy.
 
+## Common AI failure mode
+
+**Failure:** An agent introduces cascade layers without defining their order and ownership, allowing vendor, utility, or reset rules to override component styles regardless of the component selector's apparent specificity.
+
+**Why it matters:** Cascade layers participate in precedence before selector specificity. A highly specific component selector can lose to a lower-specificity rule in a layer with higher precedence, producing confusing regressions that are difficult to fix with ordinary selector changes.
+
+**Symptoms:**
+- Component styles stop applying after a stylesheet is moved into a layer.
+- Developers add `!important` or increasingly specific selectors to compensate.
+- Vendor or utility styles unexpectedly override base or component rules.
+- Layer order is implicit, scattered, or changes according to stylesheet import order.
+
+**Prevention:** Declare a deliberate layer order at the application entry point and assign reset, vendor, base, components, and utilities to documented owners. Keep unlayered styles intentional because they participate differently in the cascade. Inspect computed styles after migration and test representative components before moving additional styles into layers.
+
 ## Completion criteria
 
 Styles have clear cascade ownership, reusable semantic tokens where justified, robust intrinsic layouts, accessible interaction states and verified browser behavior.
