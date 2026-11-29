@@ -58,6 +58,20 @@ Make the same content and functionality work across viewport sizes, input method
 - Layout survives larger text and longer translations.
 - Motion and sticky behavior do not obstruct content.
 
+## Common AI failure mode
+
+**Failure:** An agent validates responsive behavior only at familiar device presets and misses content-driven failures such as long text, zoom reflow, localization, or narrow viewport overflow.
+
+**Why it matters:** Preset device widths do not cover the range of real content and user settings. A layout can pass a few screenshots while clipping controls, hiding text, or forcing unnecessary two-dimensional scrolling for users who zoom or enlarge text.
+
+**Symptoms:**
+- Testing reports list device names but not actual widths, zoom levels, or content conditions.
+- Long labels, URLs, translated text, or validation messages overlap or escape their containers.
+- Fixed headers, action bars, or virtual keyboards obscure focused fields.
+- The page requires horizontal scrolling at narrow widths without a content-specific justification.
+
+**Prevention:** Choose breakpoints from observed content failure, not device labels alone. Test at narrow widths, including 320 CSS pixels and 400% zoom where applicable, plus long content, text resizing, orientation changes, and dynamic viewport conditions. Document any justified two-dimensional content and the alternative provided for narrow screens.
+
 ## Completion criteria
 
 The interface preserves content, task completion and accessibility across the tested viewport and input conditions, with any intentional overflow clearly designed and documented.
