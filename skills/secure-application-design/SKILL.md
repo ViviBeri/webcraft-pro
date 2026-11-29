@@ -31,6 +31,20 @@ Build security into system boundaries and data flows before implementation. Use 
 - Separate administrative and user-facing capabilities.
 - Avoid storing sensitive data unless the product requires it.
 
+## Common AI failure mode
+
+**Failure:** An agent produces a threat model that lists threats but does not map each material trust boundary to an accountable owner, a selected control, and a verification method.
+
+**Why it matters:** A threat list without control ownership cannot reliably guide implementation or establish whether risk has been reduced. Important boundary crossings may remain unprotected while the document appears complete.
+
+**Symptoms:**
+- The model names threats such as spoofing or injection but does not identify the affected data flow or boundary.
+- Mitigations are broad statements such as “validate input” or “use secure authentication.”
+- No owner or implementation component is assigned to a material control.
+- The plan has no test, evidence, or residual-risk decision for the selected control.
+
+**Prevention:** Map system components, assets, data flows, and trust boundaries before enumerating abuse cases. For every material threat, record the affected boundary, attacker capability, asset and impact, mitigation, responsible owner, verification method, and residual risk. Convert controls into actionable tasks and revisit the model when architecture, roles, integrations, or deployment change.
+
 ## Deliverables
 
 Produce a system context diagram, data-flow diagram, trust-boundary inventory, threat register, selected ASVS requirements, security test plan and documented residual risks.
