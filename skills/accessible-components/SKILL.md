@@ -67,6 +67,20 @@ Document:
 - Portal, nested overlay and stacking behavior.
 - Supported browser and assistive-technology coverage.
 
+## Common AI failure mode
+
+**Failure:** An agent replaces a native HTML control with a custom widget but implements only its appearance and primary click action, omitting required states, keyboard interactions, focus behavior, or form semantics.
+
+**Why it matters:** A custom control can look correct while remaining incomplete for keyboard users, assistive technology, touch input, or browser-native form behavior. The omissions often appear only in less common states such as disabled, expanded, empty, loading, or error.
+
+**Symptoms:**
+- A native button, select, checkbox, or disclosure is replaced without a documented requirement.
+- The widget supports pointer activation but not the complete keyboard model for its interaction pattern.
+- Selected, expanded, disabled, or active-descendant state becomes inconsistent with the rendered interface.
+- Focus is lost, trapped incorrectly, or not restored after an overlay closes.
+
+**Prevention:** Prefer native HTML when it meets the requirement. Before implementing a custom widget, identify its exact APG pattern and specify its states, transitions, keyboard commands, accessible name, focus entry/exit, disabled behavior, and form contract. Test every state with keyboard-only interaction and representative assistive technology; include lifecycle and edge-state tests.
+
 ## Verification
 
 Test every state with keyboard-only interaction, browser accessibility inspection and representative screen readers. Add component tests for state and keyboard transitions, plus end-to-end tests for complete user tasks.
