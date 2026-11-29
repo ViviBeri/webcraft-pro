@@ -105,6 +105,20 @@ Before completion:
 8. Validate HTML structure and test social previews with platform validators where available.
 9. Record routes inspected, evidence, unresolved assets and checks not performed.
 
+## Common AI failure mode
+
+**Failure:** An agent generates canonical, Open Graph, or social-preview metadata from assumed deployment URLs and asset paths instead of verified public routes and files.
+
+**Why it matters:** Incorrect metadata can direct search engines to the wrong page, produce broken or misleading share previews, or expose private and non-existent URLs. A syntactically valid head can still describe the wrong resource.
+
+**Symptoms:**
+- Canonical URLs are guessed from a local route, repository name, or development hostname.
+- Social image URLs point to placeholders, private assets, or files that do not exist at the deployed base path.
+- Multiple routes inherit the same canonical URL or duplicate title and description values.
+- Metadata claims an author, date, locale, or verification token that was not supplied or verified.
+
+**Prevention:** Establish the production origin, route normalization policy, indexability, locale, and real public asset paths before generating metadata. Verify every referenced file and route against the deployment model. Omit optional fields when facts are unavailable, inspect the rendered initial HTML for each target route, and report any metadata or preview checks that were not performed.
+
 ## Constraints
 
 - Treat the WHATWG HTML standard and current search/platform documentation as normative for behavior; use HEAD as a practical catalog.
