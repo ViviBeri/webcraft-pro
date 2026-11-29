@@ -53,15 +53,19 @@ Create intentional, deterministic animation sequences with clear ownership, pred
 - Keep timelines controllable and avoid deeply nested callbacks when labels and timeline composition are clearer.
 - Do not create an animation merely to make an interface appear more sophisticated.
 
-## Common failure modes
+## Common AI failure mode
 
-- Creating animations during render.
-- Forgetting revert() or equivalent teardown.
-- Registering plugins repeatedly in component render paths.
-- Using global selectors in repeated components.
-- Leaving from() animations in a hidden or transformed state after an interrupted lifecycle.
-- Using a timeline for a simple CSS hover state.
-- Assuming zero duration alone makes a complex interaction accessible.
+**Failure:** An agent creates GSAP animations outside the owning component or page lifecycle, leaving duplicate timelines, stale targets, or active callbacks after a component is remounted or removed.
+
+**Why it matters:** Lifecycle leaks can cause repeated animation, memory growth, updates to detached elements, and interference between multiple instances of the same component. A page may work on first load but fail after navigation or repeated mounting.
+
+**Symptoms:**
+- Animations use broad document-level selectors and affect more than one component instance.
+- A route change or remount causes the same animation to run multiple times.
+- Timelines, event listeners, observers, or timers remain active after teardown.
+- Tests pass on initial render but fail after replay, interruption, or repeated navigation.
+
+**Prevention:** Give each component or page explicit ownership of its animation setup. Scope selectors to that instance, group GSAP work with `gsap.context()` where appropriate, and call `revert()` during teardown. Remove listeners, observers, and timers created outside the context. Test first render, replay, interruption, route changes, remounts, and cleanup.
 
 ## Completion criteria
 

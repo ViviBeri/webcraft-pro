@@ -44,6 +44,20 @@ Use this skill to create a repeatable, evidence-based view of website performanc
 - Treat third-party scripts, consent tools and embedded media as part of the user experience.
 - Report unavailable field data explicitly instead of inventing it.
 
+## Common AI failure mode
+
+**Failure:** An agent reports a performance audit using incomparable test runs or selectively reports the best measurement instead of a repeatable baseline.
+
+**Why it matters:** Device, browser, cache, network, CPU throttling, test location, and infrastructure variance can materially change results. Cherry-picked measurements can conceal regressions and lead teams to optimize the wrong bottleneck.
+
+**Symptoms:**
+- Before-and-after reports use different devices, viewports, browser versions, or throttling settings without disclosing the difference.
+- A single unusually fast run is presented as representative.
+- The report omits build identifier, cache state, test date, or route coverage.
+- Lab results are presented as field-user evidence, or missing field data is silently inferred.
+
+**Prevention:** Define representative routes and a controlled test protocol. Record build, browser, location, viewport, CPU/network profile, cache state, and date. Repeat lab runs and compare medians or distributions; keep field evidence separate and state its data window and limitations. Re-run the same protocol after changes and retain the underlying reports.
+
 ## Deliverables
 
 Return scope, environment, baseline, evidence, ranked findings, proposed budgets, retest protocol and known limitations.
