@@ -6,7 +6,7 @@
   "model": "replace-with-exact-model-and-version",
   "runner": "manual-paired-run",
   "runnerVersion": "1",
-  "repositoryCommit": "replace-with-40-character-commit-sha",
+  "repositoryCommit": "bd44865b2cabb78f4283fd290836f6e740d891f5",
   "promptSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
   "settings": {
     "temperature": 0,
