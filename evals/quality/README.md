@@ -69,7 +69,7 @@ The validator and browser checker do not require a paid provider or provider cre
 - `tasks.json`: versioned starter tasks, prompts, relevant skill areas, selectors, and acceptance criteria.
 - `run.example.json`: illustrative paired-run record; values are examples, not measurements.
 - `validate-evaluation.mjs`: dependency-free structural validator for evaluation records.
-- `validate-evaluation.test.mjs`: tests for valid and invalid records.
+- `validate-evaluation.test.mjs`: tests for valid and invalid records.\n- `run-paired-evaluation.mjs`: paired browser-check orchestration and record generation.\n- `paired-run.config.example.json`: provider-neutral input example; replace all placeholders.\n- `run-paired-evaluation.test.mjs`: browser metric summarization tests.
 
 ## Not implemented yet
 
