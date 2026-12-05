@@ -77,11 +77,11 @@ export function validateRun(run, tasks) {
 async function main() {
   const args = process.argv.slice(2);
   if (args.includes("--help") || args.length === 0) {
-    process.stdout.write("Usage: node evals/quality/validate-evaluation.mjs --file <run.json>\\n");
+    process.stdout.write("Usage: node evals/quality/validate-evaluation.mjs --file <run.json>\n");
     return args.includes("--help") ? 0 : 2;
   }
   if (args.length !== 2 || args[0] !== "--file" || !args[1]) {
-    process.stderr.write("Expected --file <run.json>.\\n");
+    process.stderr.write("Expected --file <run.json>.\n");
     return 2;
   }
   try {
@@ -95,13 +95,13 @@ async function main() {
     const tasks = new Set(tasksData.tasks.map((task) => task.id));
     const errors = validateRun(run, tasks);
     if (errors.length) {
-      process.stderr.write(errors.map((error) => "- " + error).join("\\n") + "\\n");
+      process.stderr.write(errors.map((error) => "- " + error).join("\n") + "\n");
       return 1;
     }
-    process.stdout.write("Evaluation record is structurally valid. This does not verify model outputs or browser reports.\\n");
+    process.stdout.write("Evaluation record is structurally valid. This does not verify model outputs or browser reports.\n");
     return 0;
   } catch (error) {
-    process.stderr.write("Cannot validate evaluation record: " + error.message + "\\n");
+    process.stderr.write("Cannot validate evaluation record: " + error.message + "\n");
     return 2;
   }
 }
