@@ -52,14 +52,20 @@ Use scroll position to support narrative, orientation or meaningful feedback wit
 - For horizontal storytelling, preserve a meaningful reading order and provide a usable narrow-screen alternative.
 - Do not require users to scroll a fixed distance to reveal essential instructions or controls.
 
-## Common failure modes
 
-- Pinning long sections that trap visitors in an artificial sequence.
-- Creating horizontal scroll without discoverable cues or touch support.
-- Using fixed pixel offsets that break when text wraps or localization changes.
-- Measuring before fonts, images or dynamic content settle.
-- Hiding all content until ScrollTrigger initializes.
-- Using scrub for an interaction that should respond immediately to user input.
+## Common AI failure mode
+
+**Failure:** An agent refreshes ScrollTrigger measurements before fonts, images, or dynamic content have settled, leaving pin spacers and downstream trigger positions based on stale document geometry.
+
+**Why it matters:** Incorrect measurements can cause overlapping pinned scenes, early or late transitions, blank gaps, and content that becomes difficult to reach. The defect often appears after asynchronous loading or a user action changes the page height.
+
+**Symptoms:**
+- Trigger markers align on a warm, fully loaded page but are misplaced on a direct or cold load.
+- Expanding content or loading images shifts later pinned sections.
+- Multiple refresh calls are added as timing patches or run continuously during scrolling.
+- Downstream triggers are created before upstream pinned scenes have established their layout.
+
+**Prevention:** Create triggers after target elements exist and coordinate refresh after meaningful layout changes have settled. Account for font and image loading, expanded sections, pin creation order, and dependent scenes. Use function-based start/end values and `invalidateOnRefresh` when required. Avoid refreshes on every frame and verify cold load, direct mid-page navigation, resize, reverse scroll, and dynamic content changes.
 
 ## Completion criteria
 
