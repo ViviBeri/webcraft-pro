@@ -121,6 +121,21 @@ Run the project's existing lint, typecheck, tests and production build. If brows
 
 Report what was actually tested and identify any remaining limitations. Do not claim Lighthouse, accessibility or browser test results without running them.
 
+
+## Common AI failure mode
+
+**Failure:** An agent invents testimonials, customer counts, performance metrics, certifications, awards, or other credibility claims to make a landing page appear more persuasive when supporting business evidence is missing.
+
+**Why it matters:** Fabricated proof misleads visitors and can create legal, commercial, and reputational risk. Visual polish does not make an unsupported claim accurate.
+
+**Symptoms:**
+- The page contains generic customer quotes or logos that were not supplied or verified.
+- Counters, ratings, guarantees, or conversion claims appear without a source.
+- Placeholder credibility content is styled as if it were approved production copy.
+- Assumptions are presented as verified product facts.
+
+**Prevention:** Classify content as user-supplied, independently verified with source and date, editorial explanation, or awaiting owner approval. Use only evidence that can be substantiated. If proof is unavailable, omit the element or identify the exact information needed from the owner; never publish a placeholder as a real testimonial, metric, logo, certification, award, or guarantee.
+
 ## Deliverables
 
 When asked to create a page, deliver working implementation and summarize:
