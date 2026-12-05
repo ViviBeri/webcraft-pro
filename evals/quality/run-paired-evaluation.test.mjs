@@ -27,3 +27,18 @@ test("summarizes axe, keyboard, JavaScript, and total browser checks", () => {
 test("rejects malformed browser reports", () => {
   assert.throws(() => summarizeBrowserReport({ checks: [] }), /invalid report/);
 });
+
+
+test("rejects inconsistent report totals and missing browser version", () => {
+  const report = {
+    schemaVersion: 1,
+    browser: "Chromium",
+    browserVersion: "test",
+    checks: [{ name: "navigation", pass: true }],
+    summary: { passed: 0, failed: 1 },
+  };
+  assert.throws(() => summarizeBrowserReport(report), /invalid report/);
+  report.summary = { passed: 1, failed: 0 };
+  delete report.browserVersion;
+  assert.throws(() => summarizeBrowserReport(report), /invalid report/);
+});
