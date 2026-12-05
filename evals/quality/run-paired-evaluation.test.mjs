@@ -5,6 +5,8 @@ import { summarizeBrowserReport } from "./run-paired-evaluation.mjs";
 test("summarizes axe, keyboard, JavaScript, and total browser checks", () => {
   const report = {
     schemaVersion: 1,
+    browser: "Chromium",
+    browserVersion: "test-version",
     checks: [
       { name: "navigation", pass: true },
       { name: "axe: color-contrast", pass: false },
@@ -35,7 +37,7 @@ test("rejects inconsistent report totals and missing browser version", () => {
     browser: "Chromium",
     browserVersion: "test",
     checks: [{ name: "navigation", pass: true }],
-    summary: { passed: 0, failed: 1 },
+    summary: { passed: 0, failed: 0 },
   };
   assert.throws(() => summarizeBrowserReport(report), /invalid report/);
   report.summary = { passed: 1, failed: 0 };
