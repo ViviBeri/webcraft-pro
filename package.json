@@ -26,6 +26,8 @@
     "validate:stage-coverage": "node scripts/validate-stage-coverage.mjs",
     "test:stage-coverage": "node --test scripts/validate-stage-coverage.test.mjs",
     "validate:evals": "node evals/routing/validate-evals.mjs",
+    "validate:quality-eval": "node evals/quality/validate-evaluation.mjs",
+    "test:quality-eval": "node --test evals/quality/validate-evaluation.test.mjs",
     "install:skills": "node scripts/install-skills.mjs",
     "test:installer": "node --test scripts/install-skills.test.mjs",
     "test:validate": "node --test scripts/validate-skills.test.mjs",
