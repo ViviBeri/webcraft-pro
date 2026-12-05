@@ -45,6 +45,21 @@ Do not claim a feature is enabled until the repository settings and workflow con
 
 Record affected component, vulnerable version or code path, exploit preconditions, impact, severity rationale, remediation, owner, due date and retest evidence. Verify reachability and actual exposure before downgrading a scanner finding.
 
+
+## Common AI failure mode
+
+**Failure:** An agent treats enabled security scanners or green CI checks as evidence that relevant attack paths and runtime configurations have been tested.
+
+**Why it matters:** Static analysis, dependency alerts, and secret scanning cover only specific classes of risk. They do not prove that authorization, business logic, deployed configuration, or runtime behavior is secure.
+
+**Symptoms:**
+- A release report lists tools enabled but does not identify routes, roles, APIs, or attack cases exercised.
+- A clean SAST or dependency scan is described as a complete security test.
+- Dynamic tests, tenant-boundary checks, or configuration reviews are absent without being disclosed.
+- CI status is presented as proof that a production control is enabled or enforced.
+
+**Prevention:** Define a test plan from the threat model and application risk. Combine code review, static analysis, dependency and secret checks, dynamic testing in authorized non-production environments, API authorization tests, and configuration review as applicable. Verify repository settings and workflow behavior before claiming controls are enabled. Record coverage, skipped tests, findings, exceptions, and retest evidence.
+
 ## Completion criteria
 
 Security checks run at defined lifecycle points, high-risk findings have owners and retest evidence, dependency and secret exposure are reviewed, and repository controls are described accurately.
