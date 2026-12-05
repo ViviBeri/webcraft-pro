@@ -98,6 +98,21 @@ Return the scope reviewed, review mode (independent sub-agent or self-review fal
 
 The implementing agent must validate findings, reproduce behavioral issues where possible and route fixes to the appropriate specialist. The reviewer does not silently modify files or override approved design decisions.
 
+
+## Common AI failure mode
+
+**Failure:** An agent labels a review as independent even though the same agent that produced the artifact performed only a second pass over its own work.
+
+**Why it matters:** Familiarity with the implementation and its rationale can hide assumptions, missed requirements, and confirmation bias. Calling a self-review independent gives decision-makers a false impression of review separation.
+
+**Symptoms:**
+- The report claims a separate reviewer or sub-agent was used without evidence that one was actually available and engaged.
+- Findings repeat the implementation rationale instead of testing it against requirements and observed behavior.
+- The review does not disclose that it was performed by the implementing agent.
+- The report implies that uninspected routes, states, or code paths were covered.
+
+**Prevention:** Use a fresh reviewer who did not participate in implementation when the environment supports one. If that is unavailable, label the result explicitly as a self-review fallback and do not claim independence. State the scope, evidence inspected, review mode, unreviewed areas, and limits of the conclusion.
+
 ## Completion criteria
 
 - [ ] Review mode is honestly identified; independent review is not claimed when simulated.
