@@ -30,7 +30,7 @@ function requiredText(value, field) {
   return value.trim();
 }
 
-function summarizeBrowserReport(report) {
+export function summarizeBrowserReport(report) {
   if (!report || report.schemaVersion !== 1 || !Array.isArray(report.checks) ||
       !report.summary || !Number.isInteger(report.summary.passed) || !Number.isInteger(report.summary.failed)) {
     throw new Error("Browser checker produced an invalid report.");
