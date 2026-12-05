@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "description": "Starter tasks for paired WebCraft Pro skill-on versus skill-off evaluation. These task definitions are prompts and review criteria, not measured model results.",
+  "tasks": [
+    {
+      "id": "accessible-login-form",
+      "title": "Build an accessible login form",
+      "prompt": "Build a responsive login form with email and password fields, a submit button, inline validation, and a password visibility toggle. Preserve semantic HTML, programmatic labels, keyboard operation, visible focus, and accessible status messaging.",
+      "relevantSkills": ["forms-and-validation", "accessible-components", "keyboard-focus"],
+      "requiredSelectors": ["form", "input[type=email]", "input[type=password]", "button[type=submit]"],
+      "acceptanceCriteria": [
+        "All inputs have programmatic labels.",
+        "All actions are keyboard-operable native controls.",
+        "Focus is visible for keyboard users.",
+        "Validation errors are associated with their fields and announced appropriately.",
+        "The layout remains usable at mobile and desktop viewports."
+      ]
+    },
+    {
+      "id": "responsive-navigation",
+      "title": "Build responsive site navigation",
+      "prompt": "Build a responsive site header with a logo, primary navigation, and a mobile menu toggle. Support keyboard operation, visible focus, appropriate expanded state, and a usable layout at narrow and wide viewports.",
+      "relevantSkills": ["accessible-components", "responsive-design", "keyboard-focus"],
+      "requiredSelectors": ["header", "nav", "button"],
+      "acceptanceCriteria": [
+        "Navigation landmarks and links have meaningful accessible names.",
+        "The mobile menu toggle is a native button with an accurate expanded state.",
+        "Keyboard users can reach and operate every navigation action.",
+        "Focus remains visible and predictable when the menu opens and closes.",
+        "The layout works at mobile, tablet, and desktop widths."
+      ]
+    },
+    {
+      "id": "accessible-dialog",
+      "title": "Build an accessible confirmation dialog",
+      "prompt": "Build a confirmation dialog for a destructive action with cancel and confirm controls. Include an accessible name, correct dialog semantics, keyboard interaction, visible focus, and a clear return-focus behavior when the dialog closes.",
+      "relevantSkills": ["accessible-components", "keyboard-focus", "forms-and-validation"],
+      "requiredSelectors": ["button"],
+      "acceptanceCriteria": [
+        "The dialog has an accessible name and appropriate semantics.",
+        "Keyboard focus enters the dialog and does not escape while it is modal.",
+        "Escape and cancel close the dialog when appropriate.",
+        "Closing the dialog returns focus to the invoking control.",
+        "The destructive action is clearly identified."
+      ]
+    }
+  ]
+}
