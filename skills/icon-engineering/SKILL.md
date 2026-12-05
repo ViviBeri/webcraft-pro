@@ -150,6 +150,21 @@ Do not prescribe one animation duration for every interaction. Choose timing acc
 - Use [image asset optimization](../image-asset-optimization/SKILL.md) for broader media delivery and responsive asset performance.
 - Use [motion design systems](../motion-design-systems/SKILL.md) and [accessible motion](../accessible-motion/SKILL.md) for shared motion tokens and motion accessibility requirements.
 
+
+## Common AI failure mode
+
+**Failure:** An agent reuses inline SVG symbols or sprite fragments with hard-coded IDs across repeated icon instances, causing title references, gradients, masks, or other ID-linked SVG features to resolve to the wrong element.
+
+**Why it matters:** Duplicate document IDs can silently break icon rendering and accessible naming. The defect may appear only when multiple instances are rendered, when components are reordered, or when a sprite is used in a different page context.
+
+**Symptoms:**
+- Repeated SVG instances contain identical IDs for `title`, `mask`, `clipPath`, `linearGradient`, or `filter` definitions.
+- `aria-labelledby` points to a missing or different SVG title.
+- An icon renders correctly alone but changes appearance when another instance is added.
+- Sprite references work in one route but fail under a different base path or deployment configuration.
+
+**Prevention:** Generate stable, instance-unique IDs for SVG definitions and references, or avoid ID-linked features when they are unnecessary. Verify sprite URLs and fragment references against the deployed asset path. Render multiple copies of the same icon in one document and inspect both visual output and the accessibility tree.
+
 ## Completion criteria
 
 Icons have an intentional representation, correct accessible treatment, consistent sizing and styling, safe asset provenance, and verified behavior across relevant themes, input modes and motion preferences. No dependency is added without a demonstrated need.
