@@ -9,7 +9,7 @@ function isObject(value) {
   return value !== null && typeof value === "object" && !Array.isArray(value);
 }
 
-function validateRun(run, tasks) {
+export function validateRun(run, tasks) {
   const errors = [];
   const requiredText = [
     "evaluationId", "taskId", "provider", "model", "runner", "runnerVersion",
