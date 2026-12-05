@@ -19,25 +19,26 @@ test("accepts the documented paired example", () => {
 test("rejects an unknown task", () => {
   const run = structuredClone(sample);
   run.taskId = "unknown-task";
-  assert.ok(validate(run).includes("taskId"));
+  assert.ok(validate(run).some((error) => error.includes("taskId")));
 });
 
 test("rejects a missing skills-on comparison", () => {
   const run = structuredClone(sample);
   delete run.repetitions[0].conditions.skillsOn;
-  assert.ok(validate(run).includes("skillsOn"));
+  assert.ok(validate(run).some((error) => error.includes("conditions.skillsOn")));
 });
 
 test("rejects negative and non-integer metrics", () => {
   const run = structuredClone(sample);
   run.repetitions[0].conditions.skillsOff.browserReport.axeViolations = -1;
   run.repetitions[0].conditions.skillsOn.browserReport.failed = 0.5;
-  assert.ok(validate(run).includes("skillsOff.axeViolations"));
-  assert.ok(validate(run).includes("skillsOn.failed"));
+  const errors = validate(run);
+  assert.ok(errors.some((error) => error.includes("browserReport.axeViolations")));
+  assert.ok(errors.some((error) => error.includes("browserReport.failed")));
 });
 
 test("rejects duplicate repetition indexes", () => {
   const run = structuredClone(sample);
   run.repetitions.push(structuredClone(run.repetitions[0]));
-  assert.ok(validate(run).includes("repetition.index"));
+  assert.ok(validate(run).some((error) => error.includes("repetitions[1].index")));
 });
