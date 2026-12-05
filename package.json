@@ -27,7 +27,7 @@
     "test:stage-coverage": "node --test scripts/validate-stage-coverage.test.mjs",
     "validate:evals": "node evals/routing/validate-evals.mjs",
     "validate:quality-eval": "node evals/quality/validate-evaluation.mjs",
-    "test:quality-eval": "node --test evals/quality/validate-evaluation.test.mjs",
+    "test:quality-eval": "node --test evals/quality/validate-evaluation.test.mjs evals/quality/run-paired-evaluation.test.mjs",
     "install:skills": "node scripts/install-skills.mjs",
     "test:installer": "node --test scripts/install-skills.test.mjs",
     "test:validate": "node --test scripts/validate-skills.test.mjs",
@@ -39,7 +39,8 @@
     "validate:skill-doctor": "node scripts/skill-doctor.mjs --strict",
     "test:skill-doctor": "node --test scripts/skill-doctor.test.mjs",
     "validate:version-sync": "node scripts/check-version-sync.mjs",
-    "test:version-sync": "node --test scripts/check-version-sync.test.mjs"
+    "test:version-sync": "node --test scripts/check-version-sync.test.mjs",
+    "run:quality-eval": "node evals/quality/run-paired-evaluation.mjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.0",
