@@ -29,6 +29,21 @@ Use this skill when teams need performance budgets and repeatable checks in pull
 - Report skipped tests, unavailable routes and infrastructure failures clearly.
 - Treat automated results as regression signals; retain manual profiling for complex issues.
 
+
+## Common AI failure mode
+
+**Failure:** An agent turns a noisy single-run performance score into a hard CI gate without a stable baseline, repeatability policy, or failure-triage process.
+
+**Why it matters:** Infrastructure variance can create false failures, while teams may respond by weakening thresholds or gaming the measured score. A gate that is not trustworthy becomes an obstacle rather than a useful regression signal.
+
+**Symptoms:**
+- A pull request fails because of one unstable Lighthouse or browser-runner result.
+- The workflow has no pinned tool version or documented runner, viewport, throttling, or cache settings.
+- Reports and traces are not retained, so reviewers cannot diagnose a regression.
+- Lab scores are treated as interchangeable with field Core Web Vitals targets.
+
+**Prevention:** Establish a repeatable baseline and define budgets for representative routes and user journeys. Pin tools and document the test environment. Use multiple samples or stable aggregates where practical, retain reports as CI artifacts, and begin with warning thresholds when noise is not understood. Tighten enforcement only after reliability is demonstrated; keep manual profiling for complex regressions.
+
 ## Deliverables
 
 Provide the route matrix, budget definitions, tool versions, CI integration plan, artifact retention, noise policy and failure triage instructions.
