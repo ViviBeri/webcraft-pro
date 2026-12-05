@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "evaluationId": "example-accessible-login-form-001",
+  "taskId": "accessible-login-form",
+  "provider": "manual",
+  "model": "replace-with-exact-model-and-version",
+  "runner": "manual-paired-run",
+  "runnerVersion": "1",
+  "repositoryCommit": "replace-with-40-character-commit-sha",
+  "promptSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "settings": {
+    "temperature": 0,
+    "notes": "Replace with the exact generation settings used in both conditions."
+  },
+  "fixtureId": "accessible-login-form-v1",
+  "browser": "Chromium",
+  "browserVersion": "replace-with-version",
+  "toolVersions": {
+    "playwright": "1.65.1",
+    "axeCorePlaywright": "4.14.0",
+    "webCraftPro": "1.6.1"
+  },
+  "repetitions": [
+    {
+      "index": 1,
+      "startedAt": "2026-12-01T10:00:00.000Z",
+      "conditions": {
+        "skillsOff": {
+          "taskCompleted": false,
+          "taskEvidence": "Replace with reviewer evidence.",
+          "browserReport": {
+            "passed": 3,
+            "failed": 2,
+            "axeViolations": 1,
+            "keyboardFailures": 1,
+            "javascriptErrors": 0
+          }
+        },
+        "skillsOn": {
+          "taskCompleted": true,
+          "taskEvidence": "Replace with reviewer evidence.",
+          "browserReport": {
+            "passed": 5,
+            "failed": 0,
+            "axeViolations": 0,
+            "keyboardFailures": 0,
+            "javascriptErrors": 0
+          }
+        }
+      }
+    }
+  ],
+  "limitations": [
+    "Illustrative example only; values are not measured model output.",
+    "Axe-core and keyboard checks do not establish WCAG conformance.",
+    "A paired observation does not establish causality or statistical significance."
+  ]
+}
