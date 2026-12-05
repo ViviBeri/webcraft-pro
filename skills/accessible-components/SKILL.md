@@ -81,4 +81,11 @@ The component follows a documented interaction pattern, exposes accurate semanti
 
 **Why it matters:** A custom control can look correct while remaining incomplete for keyboard users, assistive technology, touch input, or browser-native form behavior.
 
+**Symptoms:**
+- A control responds to pointer clicks but not the expected keyboard commands.
+- Focus is lost, trapped incorrectly, or not restored after a dialog or popup closes.
+- Screen readers announce a generic element or stale state instead of the control's name and current value.
+- Required, disabled, selected, expanded, or validation states are missing or inconsistent.
+- The custom control does not participate correctly in form submission or browser validation.
+
 **Prevention:** Prefer native HTML when it meets the requirement. If a custom widget is necessary, identify its exact WAI-ARIA Authoring Practices Guide pattern and specify its states, transitions, keyboard commands, accessible name, focus entry and exit, disabled behavior, and form contract before implementation. Test every state with keyboard-only interaction and representative assistive technology; include lifecycle and edge-state tests.
