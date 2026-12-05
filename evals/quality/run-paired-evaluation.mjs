@@ -32,7 +32,10 @@ function requiredText(value, field) {
 
 export function summarizeBrowserReport(report) {
   if (!report || report.schemaVersion !== 1 || !Array.isArray(report.checks) ||
-      !report.summary || !Number.isInteger(report.summary.passed) || !Number.isInteger(report.summary.failed)) {
+      !report.checks.every((check) => check && typeof check.name === "string" && typeof check.pass === "boolean") ||
+      !report.summary || !Number.isInteger(report.summary.passed) || !Number.isInteger(report.summary.failed) ||
+      report.summary.passed + report.summary.failed !== report.checks.length ||
+      typeof report.browser !== "string" || typeof report.browserVersion !== "string" || !report.browserVersion.trim()) {
     throw new Error("Browser checker produced an invalid report.");
   }
   const keyboard = report.checks.filter((check) => check.name === "keyboard-tab-order-and-focus");
@@ -96,6 +99,8 @@ async function main() {
     if (tasksData.schemaVersion !== 1 || !Array.isArray(tasksData.tasks)) throw new Error("Unsupported tasks.json schema.");
     const task = tasksData.tasks.find((item) => item.id === config.taskId);
     if (!task) throw new Error("Unknown taskId: " + config.taskId);
+    if (!config.settings || typeof config.settings !== "object" || Array.isArray(config.settings)) throw new Error("settings must contain the exact shared generation settings.");
+    if (config.repetitionIndex !== undefined && (!Number.isInteger(config.repetitionIndex) || config.repetitionIndex < 1)) throw new Error("repetitionIndex must be a positive integer.");
     const outputDir = path.resolve(args["output-dir"]);
     await mkdir(outputDir, { recursive: true });
 
@@ -115,7 +120,7 @@ async function main() {
       runnerVersion: "1.0.0",
       repositoryCommit: requiredText(config.repositoryCommit, "repositoryCommit"),
       promptSha256: createHash("sha256").update(task.prompt, "utf8").digest("hex"),
-      settings: config.settings && typeof config.settings === "object" && !Array.isArray(config.settings) ? config.settings : {},
+      settings: config.settings,
       fixtureId: requiredText(config.fixtureId, "fixtureId"),
       browser: skillsOff.browser,
       browserVersion: requiredText(skillsOff.browserVersion, "browserVersion"),
@@ -125,7 +130,7 @@ async function main() {
         webCraftPro: packageData.version,
       },
       repetitions: [{
-        index: Number.isInteger(config.repetitionIndex) && config.repetitionIndex > 0 ? config.repetitionIndex : 1,
+        index: config.repetitionIndex ?? 1,
         startedAt: new Date().toISOString(),
         conditions: {
           skillsOff: {
