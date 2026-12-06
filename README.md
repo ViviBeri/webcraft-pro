@@ -155,7 +155,7 @@ The canonical `skills/` directory contains 44 portable `SKILL.md` files covering
 - Application security, authentication, authorization, and API security.
 - Core Web Vitals, rendering, JavaScript, images, fonts, and network performance.
 
-Skills follow the Agent Skills format and are organized by task rather than tied to one frontend framework. Failure-mode coverage is in progress: 14/44 meet the five-part rubric, 6 are partial, and 24 are missing. See [Issue #12](https://github.com/ViviBeri/webcraft-pro/issues/12) for the remaining batches.
+Skills follow the Agent Skills format and are organized by task rather than tied to one frontend framework. All 44 canonical skills now contain a `## Common AI failure mode` section. Each skill declares its `failure_mode_format` in front matter, and repository validation enforces the required key, allowed values, and section heading.
 
 ### 13 engineering templates
 
@@ -266,9 +266,9 @@ The active delivery plan is maintained in [docs/roadmap.md](./docs/roadmap.md). 
 
 ## Project status
 
-**Latest release: [v1.6.1 — OIDC staging validation](https://github.com/ViviBeri/webcraft-pro/releases/tag/v1.6.1).** The [published npm package](https://www.npmjs.com/package/webcraft-pro) is version `1.6.1` and includes npm provenance.
+**Latest release: v1.6.2 — Failure-mode coverage complete (GitHub release pending tag).** This GitHub release records the completed 44-skill content and validator milestone. The [published npm package](https://www.npmjs.com/package/webcraft-pro) remains version `1.6.1`; v1.6.2 is not being published to npm.
 
-The v1.6.0 release introduced selective skill installation, the Skill Doctor diagnostic, expanded installer safety checks, repository consistency validation, and contributor onboarding. The agent compatibility matrix remains explicitly **Not tested** pending real agent sessions. Failure-mode coverage is in progress: 14/44 meet the five-part rubric, 6 are partial, and 24 are missing. The remaining work is tracked in [Issue #12](https://github.com/ViviBeri/webcraft-pro/issues/12) and will be delivered in reviewable batches.
+The v1.6.0 release introduced selective skill installation, the Skill Doctor diagnostic, expanded installer safety checks, repository consistency validation, and contributor onboarding. The agent compatibility matrix remains explicitly **Not tested** pending real agent sessions. Failure-mode coverage is complete across all 44 skills. The `failure_mode_format` front-matter contract is enforced by the repository validator; issues [#12](https://github.com/ViviBeri/webcraft-pro/issues/12) and [#60](https://github.com/ViviBeri/webcraft-pro/issues/60) are closed as completed. The npm package remains at `1.6.1`; v1.6.2 is a GitHub release milestone only.
 
 The official [WebCraft Pro landing page](https://viviberi.github.io/webcraft-pro/) was checked with the on-demand Chromium browser checker on 19 November 2026. The run completed **24 checks with 0 failures** across mobile (390px), tablet (768px), and desktop (1440px), in standard and reduced-motion modes. The report recorded no axe-core violations, 38 passed axe-core rules and 1 incomplete rule per viewport scan, successful keyboard traversal with visible focus indicators, and no uncaught page errors. [View the browser-check run and artifacts](https://github.com/ViviBeri/webcraft-pro/actions/runs/44602749892).
 
