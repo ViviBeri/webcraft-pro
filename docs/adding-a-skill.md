@@ -129,8 +129,10 @@ Use it to understand the repository's level of specificity. Do not copy its focu
 
 - Cite primary sources such as W3C, OWASP, browser vendors and official framework documentation.
 - Record exact versions when a recommendation depends on a version.
-- Add the skill to the correct category in [`skills/README.md`](../skills/README.md) with an accurate purpose statement.
+- Add the skill to the correct category in [`skills/README.md`](../skills/README.md) with an accurate purpose statement; this is a catalog row, not a numeric count.
+- Update numeric inventory claims only where they appear (`README.md` and `docs/index.html` at present).
 - Update a stage index only if the skill belongs in that stage's curated map.
+- Do not add a numeric count to `package.json` or `skills/README.md`; the consistency check scans those locations only if a count claim exists (including the package description).
 - Add or update tests only when a real validator or repository behavior changes.
 - Check relative links after moving or renaming files.
 
