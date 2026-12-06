@@ -43,13 +43,15 @@ Scope: Phase 1 only.
 
 ## Phase 2 — Skill Doctor / Agent Evidence
 
-**Next phase; do not start until v1.6.2 is tagged.**
+**Unit 2 status:** Evaluation harness prepared for review; real-agent runs are blocked on an external machine with authenticated Codex, Claude Code, and GitHub Copilot installations.
 
 - [ ] Skill Doctor diagnostics and JSON output (#15)
-- [ ] Real-agent evaluation evidence for at least one supported agent (#17)
-- [ ] Extend diagnostics only where the evaluation evidence justifies it
+- [x] Unit 2 evaluation protocol, frozen criteria, capture template, assessment worksheet, and external-run handoff prepared
+- [ ] Real-agent evaluation evidence for Codex, Claude Code, and GitHub Copilot (#17)
+- [ ] Update compatibility statuses only after reproducible agent and browser evidence is reviewed
+- [ ] Extend diagnostics only where evaluation evidence justifies it
 
-Phase 2 must be planned and reviewed separately after the v1.6.2 tag exists. It is not part of this release.
+**Unit 2 delivery boundary:** The harness documents how to run and assess the evaluation. It does not constitute agent-run evidence. All three compatibility rows remain **Not tested**; issue [#17](https://github.com/ViviBeri/webcraft-pro/issues/17) remains open pending external runs. Do not claim Unit 2's tested compatibility-matrix deliverable is complete until the required evidence exists.
 
 ---
 
@@ -74,7 +76,7 @@ Phase 2 must be planned and reviewed separately after the v1.6.2 tag exists. It 
 |---|---|---|
 | Phase 1 — failure-mode coverage | Complete | 44/44 skills; manual five-part rubric audit and validator work recorded |
 | v1.6.2 release | In preparation | Release-prep PR, then tag and GitHub Release |
-| Phase 2 — Skill Doctor / agent evidence | Not started | Gated on v1.6.2 tag |
+| Phase 2 — Skill Doctor / agent evidence | Harness prepared; execution gated | Documentation-only harness preparation is complete; Skill Doctor implementation and real-agent runs remain gated on the v1.6.2 tag |
 | Later adoption and expansion | Deferred | Separate releases |
 
 ---
@@ -85,4 +87,4 @@ Phase 2 must be planned and reviewed separately after the v1.6.2 tag exists. It 
 - Keep #17 and #23 open as explicitly deferred carry-overs; do not pull them into v1.6.2.
 - Do not publish npm version 1.6.2 as part of this GitHub release.
 - Do not tag v1.6.2 before the release-prep PR merges.
-- Do not begin Phase 2 or Phase 3 work before the v1.6.2 tag.
+- Do not begin Phase 2 implementation or real-agent evaluation runs before the v1.6.2 tag. Documentation-only preparation of the Unit 2 evaluation harness may be completed in advance; it does not start Skill Doctor implementation or agent testing.
