@@ -39,11 +39,12 @@ WebCraft Pro is a framework-agnostic collection of reusable Agent Skills, engine
 Every skill must:
 
 - Live in `skills/<kebab-case-name>/SKILL.md`.
-- Start with YAML frontmatter containing `name` and a concise, single-line `description`.
+- Start with YAML frontmatter containing `name`, a concise single-line `description`, and the supported `failure_mode_format` value.
 - Use a name matching its parent directory.
 - State when to use the skill, its intended outcome and constraints.
 - Provide a practical workflow, concrete decision rules and verification steps.
 - Explain limitations and distinguish automated checks from human review.
+- Include exactly one `## Common AI failure mode` section that meets the five-part rubric in `CONTRIBUTING.md`; consolidate existing failure-adjacent content instead of duplicating it.
 - Avoid duplicating entire standards; link to the relevant standard instead.
 
 ## Standards and references
