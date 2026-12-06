@@ -9,7 +9,7 @@ This is the single repository-maintained parking lot for work explicitly deferre
 
 - [ ] Skill Doctor validator extension
 - [ ] Safe uninstall with JSON reports (#29), narrow scope only
-- [ ] Real-agent compatibility evidence for at least one agent (#17)
+- [ ] External real-agent compatibility evidence for at least one agent (#17); evaluation harness and handoff are documented in `docs/eval/`, but real runs remain blocked on external authenticated runtimes
 
 ## v1.7.0 — Adoption
 
