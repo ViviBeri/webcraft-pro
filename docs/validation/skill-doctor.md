@@ -56,6 +56,6 @@ Each diagnostic contains \`ruleId\`, \`severity\`, \`file\`, \`message\`, \`rela
 | Default | No errors; warnings/info allowed | One or more errors | Invalid CLI usage or execution failure |
 | \`--strict\` | No errors or warnings | One or more errors or warnings | Invalid CLI usage or execution failure |
 
-Tool errors always use exit code 2, including in strict mode.
+Invalid CLI usage and validator execution failures use exit code 2, including in strict mode. A completed per-skill validation that reports malformed skill structure is a validation failure and uses exit code 1. The existing validator remains the owner of those structural rules; Skill Doctor does not duplicate them. In this case the cross-skill report is not emitted because the prerequisite metadata is invalid.
 
 See [Issue #15](https://github.com/ViviBeri/webcraft-pro/issues/15) and [v1.6.0 decisions](../release/v1.6.0-decisions.md).
