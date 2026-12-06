@@ -43,13 +43,15 @@ Scope: Phase 1 only.
 
 ## Phase 2 — Skill Doctor / Agent Evidence
 
-**Next phase; do not start until v1.6.2 is tagged.**
+**Unit 2 status:** Evaluation harness prepared for review; real-agent runs are blocked on an external machine with authenticated Codex, Claude Code, and GitHub Copilot installations.
 
 - [ ] Skill Doctor diagnostics and JSON output (#15)
-- [ ] Real-agent evaluation evidence for at least one supported agent (#17)
-- [ ] Extend diagnostics only where the evaluation evidence justifies it
+- [x] Unit 2 evaluation protocol, frozen criteria, capture template, assessment worksheet, and external-run handoff prepared
+- [ ] Real-agent evaluation evidence for Codex, Claude Code, and GitHub Copilot (#17)
+- [ ] Update compatibility statuses only after reproducible agent and browser evidence is reviewed
+- [ ] Extend diagnostics only where evaluation evidence justifies it
 
-Phase 2 must be planned and reviewed separately after the v1.6.2 tag exists. It is not part of this release.
+**Unit 2 delivery boundary:** The harness documents how to run and assess the evaluation. It does not constitute agent-run evidence. All three compatibility rows remain **Not tested**; issue [#17](https://github.com/ViviBeri/webcraft-pro/issues/17) remains open pending external runs. Do not claim Unit 2's tested compatibility-matrix deliverable is complete until the required evidence exists.
 
 ---
 
