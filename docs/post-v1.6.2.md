@@ -5,6 +5,10 @@
 
 This is the single repository-maintained parking lot for work explicitly deferred beyond v1.6.2. Items remain unchecked until delivered and verified in their assigned release.
 
+## Completed review follow-ups
+
+- [x] Retrieve and address all four HeyDeer review findings on PR #69; fixes merged in `b628e361cc6f6af7aa734eee1cdf4c74bc33ef0d` (independent-session CSS fixture, installer manifest allowance, explicit contrast/fallback scope boundary, and roadmap gate reconciliation).
+
 ## v1.6.3 — Quality tooling
 
 - [ ] Skill Doctor validator extension
