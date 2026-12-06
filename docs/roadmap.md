@@ -43,13 +43,13 @@ Scope: Phase 1 only.
 
 ## Phase 2 — Skill Doctor / Agent Evidence
 
-**Next phase; do not start until v1.6.2 is tagged.**
+**Unit 2 status:** Evaluation harness prepared for review; real-agent runs are blocked on an external machine with authenticated Codex, Claude Code, and GitHub Copilot installations. No agent runs or compatibility verdicts are claimed in this environment.
 
 - [ ] Skill Doctor diagnostics and JSON output (#15)
-- [ ] Real-agent evaluation evidence for at least one supported agent (#17)
-- [ ] Extend diagnostics only where the evaluation evidence justifies it
+- [ ] External real-agent evaluation runs and reproducible evidence (#17; harness and handoff documented in `docs/eval/`)
+- [ ] Extend diagnostics only where evaluation evidence justifies it
 
-Phase 2 must be planned and reviewed separately after the v1.6.2 tag exists. It is not part of this release.
+The evaluation protocol is frozen in `docs/agent-compatibility.md` at commit `6bfa7bdc13d3bb9a689fb34433edebb330fe22f7`. The harness does not close #17 or change any agent status; all three remain **Not tested** until real runs are recorded. External execution and browser evidence are still required.
 
 ---
 
@@ -74,7 +74,7 @@ Phase 2 must be planned and reviewed separately after the v1.6.2 tag exists. It 
 |---|---|---|
 | Phase 1 — failure-mode coverage | Complete | 44/44 skills; manual five-part rubric audit and validator work recorded |
 | v1.6.2 release | In preparation | Release-prep PR, then tag and GitHub Release |
-| Phase 2 — Skill Doctor / agent evidence | Not started | Gated on v1.6.2 tag |
+| Phase 2 — Skill Doctor / agent evidence | Harness prepared; external runs blocked | Authenticated agent runtimes and reproducible browser evidence required |
 | Later adoption and expansion | Deferred | Separate releases |
 
 ---
