@@ -1,7 +1,7 @@
 # WebCraft Pro — Revised Roadmap & Next Actions
 
-**Last updated:** 2026-11-24
-**Status:** Phase 1 in progress (4/44 skills)
+**Last updated:** 2026-12-06
+**Status:** Phase 1 content complete (44/44); structural follow-up #60 open
 **Version:** v1.6.1 shipped (registry-verified, provenance, OIDC)
 
 ---
@@ -24,12 +24,13 @@
 
 Scope: Phase 1 only.
 
-- [ ] Batch 2 — 10 skills, one review cycle
-- [ ] Batch 3 — 12 skills, one review cycle
-- [ ] Batch 4 — ~18 skills (partials + net-new), one review cycle
-- [ ] `failure_mode_format` front-matter added to all 44 skills + validator extension
-- [ ] Issue #12 acceptance criteria met
-- [ ] Issue #12 closed with `stateReason: completed`
+- [x] Batch 2 — 10 skills, one review cycle
+- [x] Batch 3 — 12 skills, one review cycle
+- [x] Batch 4 — ~18 skills (partials + net-new), one review cycle
+- [ ] `failure_mode_format` front-matter added to all 44 skills + validator extension (tracked in issue #60)
+- [x] Issue #12 acceptance criteria met
+- [x] Issue #12 closed with `stateReason: completed` (auto-closed by PR #59)
+- [ ] Front-matter + validator issue #60 closed with `stateReason: completed`
 - [ ] Release gate enforced (carry-over checklist from PR #45)
 
 **Deferred out of v1.6.2:**
@@ -110,16 +111,17 @@ Review cycle: **one human pass on the batch as a whole.** Bots run as normal. If
 
 Phase 1 closes when **all** of the following are true:
 
-- [ ] All 44 skills have `## Common AI failure mode` section
+- [x] All 44 skills have `## Common AI failure mode` section
 - [ ] All 44 pass all 5 rubric criteria
 - [ ] 10 partials restructured (existing content absorbed, not duplicated)
 - [ ] 31 net-new sections written
 - [ ] `failure_mode_format` front-matter present on all 44
 - [ ] `validate-skills.mjs` enforces section presence + format
-- [ ] Issue #12 closed with `stateReason: completed`
+- [x] Issue #12 closed with `stateReason: completed` (auto-closed by PR #59)
+- [ ] Front-matter + validator issue closed (issue #60)
 - [ ] Release gate checklist merged and enforced
 
-**When all above are checked, Phase 1 = v1.6.2 = shipped.**
+**When all above are checked, including #12 and issue #60, Phase 1 = v1.6.2 = shipped.**
 
 ---
 
@@ -149,11 +151,11 @@ No progress percentages. Per-item checked/unchecked.
 | Phase | Status | Current |
 |-------|--------|---------|
 | Release integrity (v1.6.1) | ✅ Closed | Registry-verified, provenance, OIDC |
-| Phase 1 — failure modes | 🟡 In progress | 4/44 skills (Batch 1 merged) |
+| Phase 1 — failure modes | 🟡 In progress | 44/44 content sections; issue #60 structural follow-up open |
 | Phase 2–7 | ⚪ Not started | Gated on Phase 1 close |
 | Phase 8 — HyperFrames | ⚪ Not started | v1.7.0+ |
 
-**Next action:** Close PR #45, then open Batch 2 as a single 10-skill PR.
+**Next action:** Complete issue #60 in one front-matter + validator PR, then run the v1.6.2 release checklist.
 
 ---
 
@@ -182,6 +184,6 @@ Momentum > perfection on skill content.
 
 ## Success definition for v1.6.2
 
-**v1.6.2 ships when:** all 44 skills have validated failure-mode sections, `#12` is closed with reason `completed`, and the carry-over gate is enforced.
+**v1.6.2 ships when:** all 44 skills have validated failure-mode sections, `#12` and issue #60 are closed with reason `completed`, and the carry-over gate is enforced.
 
 Nothing else needs to be in v1.6.2. Every other quality item belongs to v1.6.3 or later.
