@@ -1,6 +1,7 @@
 ---
 name: authorization-access-control
 description: Use when designing or reviewing roles, permissions, tenant isolation, object ownership, administrative actions, or server-side authorization checks in web applications and APIs.
+failure_mode_format: hybrid
 ---
 
 # Authorization and Access Control
@@ -45,7 +46,7 @@ Sensitive routes and data operations have explicit server-side authorization, te
 
 ## Common AI failure mode
 
-**Failure:** An agent checks that a user is signed in but fails to authorize access to the specific resource identified by a client-supplied ID.
+**Failure:** An agent implements an authorization rule for one application path but fails to apply the same application policy consistently across reads, writes, exports, background jobs, and tenant boundaries.
 
 **Why it matters:** An authenticated user can change an identifier and read, modify, delete, or export another user's object. Frontend route guards and hidden controls do not protect server-side data operations.
 

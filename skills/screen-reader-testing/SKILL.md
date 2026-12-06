@@ -1,6 +1,7 @@
 ---
 name: screen-reader-testing
 description: Use when validating accessible names, roles, reading order, live announcements, form errors, and user journeys with screen readers and browser accessibility trees.
+failure_mode_format: hybrid
 ---
 
 # Screen Reader Testing

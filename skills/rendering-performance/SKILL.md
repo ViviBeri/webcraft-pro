@@ -1,6 +1,7 @@
 ---
 name: rendering-performance
 description: Improve browser rendering when blocking resources, excessive DOM work, layout thrashing or hydration overhead delay visible and interactive content.
+failure_mode_format: hybrid
 ---
 
 # Rendering Performance

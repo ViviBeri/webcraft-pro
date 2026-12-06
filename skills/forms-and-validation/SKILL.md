@@ -1,6 +1,7 @@
 ---
 name: forms-and-validation
 description: Use when building or reviewing forms, input components, client and server validation, submission flows, error handling, autofill or sensitive user-data collection.
+failure_mode_format: failure-why-prevention
 ---
 
 # Forms and Validation

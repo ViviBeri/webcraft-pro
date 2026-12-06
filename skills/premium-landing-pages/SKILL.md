@@ -1,6 +1,7 @@
 ---
 name: premium-landing-pages
 description: Plan, design, implement and refine high-quality marketing and product landing pages. Use when creating a SaaS, business, agency, portfolio, product launch or campaign page that needs clear positioning, strong content hierarchy, responsive UI and measurable calls to action.
+failure_mode_format: hybrid
 ---
 
 # Premium Landing Pages

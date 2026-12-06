@@ -1,6 +1,7 @@
 ---
 name: accessibility-review
 description: Use when reviewing a web interface before release, prioritizing accessibility defects, checking responsive and input modes, and producing an actionable remediation report.
+failure_mode_format: hybrid
 ---
 
 # Accessibility Release Review

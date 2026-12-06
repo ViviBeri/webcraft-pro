@@ -1,6 +1,7 @@
 ---
 name: image-asset-optimization
 description: Optimize image and media delivery when large visual assets affect loading speed, bandwidth, layout stability or mobile experience.
+failure_mode_format: failure-why-prevention
 ---
 
 # Image and Asset Optimization

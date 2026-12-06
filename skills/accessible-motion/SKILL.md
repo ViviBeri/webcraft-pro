@@ -1,6 +1,7 @@
 ---
 name: accessible-motion
 description: Use when auditing or implementing reduced motion, animation accessibility, vestibular safety, focus behavior or motion-sensitive interaction alternatives.
+failure_mode_format: hybrid
 ---
 
 # Accessible Motion

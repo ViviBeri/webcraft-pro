@@ -39,7 +39,8 @@ async function fixture(t, skills) {
 
 function skill(name, description, body = "") {
   return "---\nname: " + name + "\ndescription: " + description +
-    "\n---\n\n# " + name + "\n\n" + body;
+    "\nfailure_mode_format: hybrid\n---\n\n# " + name + "\n\n" + body +
+    "\n## Common AI failure mode\n\n**Failure:** Fixture failure.\n\n**Symptoms:** Fixture symptom.\n\n**Why it matters:** Fixture impact.\n\n**Prevention:** Fixture prevention.\n";
 }
 
 function run(root, ...args) {
@@ -253,7 +254,7 @@ test("diagnostics sort by file, line, and rule ID rather than discovery order", 
       ["skills/alpha/SKILL.md", 3, "SKILL001"],
       ["skills/alpha/SKILL.md", 3, "SKILL002"],
       ["skills/beta/SKILL.md", 3, "SKILL001"],
-      ["skills/beta/SKILL.md", 8, "SKILL002"],
+      ["skills/beta/SKILL.md", 9, "SKILL002"],
       ["skills/gamma/SKILL.md", 3, "SKILL001"],
       ["skills/zeta/SKILL.md", 3, "SKILL001"],
       ["skills/zeta/SKILL.md", 3, "SKILL002"],

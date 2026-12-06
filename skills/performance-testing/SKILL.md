@@ -1,6 +1,7 @@
 ---
 name: performance-testing
 description: Add repeatable performance checks when a web project needs measurable budgets, CI regression detection or release performance evidence.
+failure_mode_format: hybrid
 ---
 
 # Performance Testing

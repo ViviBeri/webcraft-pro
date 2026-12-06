@@ -1,6 +1,7 @@
 ---
 name: api-security
 description: Use when designing, implementing, reviewing or testing REST, GraphQL, webhook and service APIs for authentication, authorization, abuse resistance and safe data exposure.
+failure_mode_format: failure-why-prevention
 ---
 
 # API Security Engineering
@@ -54,7 +55,7 @@ Limit query depth, complexity, aliases, batch size and execution time. Authorize
 
 ## Common AI failure mode
 
-**Failure:** The agent checks that a caller is authenticated, then fetches a record by the caller-supplied object ID without enforcing that the caller is authorized for that specific object and tenant.
+**Failure:** An agent authenticates the caller but fails to enforce object-level authorization at the API boundary on each endpoint, allowing a caller-supplied object ID to select another user's or tenant's record.
 
 **Why it matters:** An authenticated user can substitute another user's or tenant's identifier and read or modify records outside their authority. This creates a direct confidentiality and integrity breach even though login and endpoint-level authentication appear to work.
 

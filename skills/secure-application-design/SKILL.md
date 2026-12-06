@@ -1,6 +1,7 @@
 ---
 name: secure-application-design
 description: Use when designing a web application threat model, reviewing architecture boundaries, choosing security controls, or translating OWASP requirements into engineering tasks.
+failure_mode_format: hybrid
 ---
 
 # Secure Application Design

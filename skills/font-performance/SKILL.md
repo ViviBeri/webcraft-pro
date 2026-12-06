@@ -1,6 +1,7 @@
 ---
 name: font-performance
 description: Improve typography loading when web fonts delay text rendering, increase transfer size or cause layout shifts.
+failure_mode_format: hybrid
 ---
 
 # Font Performance

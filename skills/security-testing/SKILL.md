@@ -1,6 +1,7 @@
 ---
 name: security-testing
 description: Use when planning application security tests, reviewing dependencies and build pipelines, adding static or dynamic analysis, or preparing a secure release checklist.
+failure_mode_format: hybrid
 ---
 
 # Security Testing and Supply Chain

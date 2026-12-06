@@ -7,6 +7,7 @@ const jsonOutput = process.argv.slice(2).includes("--json");
 const errors = [];
 const names = new Set();
 const skills = [];
+const allowedFailureModeFormats = new Set(["failure-why-prevention", "anti-pattern-symptoms-why-correction", "hybrid"]);
 
 function reportError(message) {
   errors.push(message);
@@ -60,6 +61,7 @@ async function validateSkill(directory) {
   const frontmatter = content.slice(4, closingIndex);
   const name = readScalar(frontmatter, "name");
   const description = readScalar(frontmatter, "description");
+  const failureModeFormat = readScalar(frontmatter, "failure_mode_format");
 
   if (!name) {
     reportError(`${directory}: Missing or empty name field`);
@@ -69,6 +71,12 @@ async function validateSkill(directory) {
   if (!description) {
     reportError(`${directory}: Missing or empty description field`);
     return;
+  }
+
+  if (!failureModeFormat) {
+    reportError(`${directory}: Missing or empty failure_mode_format field`);
+  } else if (!allowedFailureModeFormats.has(failureModeFormat)) {
+    reportError(`${directory}: Invalid failure_mode_format "${failureModeFormat}" (allowed: ${[...allowedFailureModeFormats].join(", ")})`);
   }
 
   if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(name)) {
@@ -101,7 +109,11 @@ async function validateSkill(directory) {
     reportError(`${directory}: Skill instructions are empty`);
   }
 
-  skills.push({ directory, file: relativeFile, name, description });
+  if (!content.includes("## Common AI failure mode")) {
+    reportError(`${directory}: Missing ## Common AI failure mode section`);
+  }
+
+  skills.push({ directory, file: relativeFile, name, description, failure_mode_format: failureModeFormat });
 }
 
 const requiredRepositoryFiles = [

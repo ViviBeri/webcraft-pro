@@ -1,6 +1,7 @@
 ---
 name: secure-input-output
 description: Use when handling untrusted input, database queries, HTML rendering, file uploads, URL fetching, serialization, output encoding, or validation in web applications and APIs.
+failure_mode_format: hybrid
 ---
 
 # Secure Input and Output Handling

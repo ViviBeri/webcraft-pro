@@ -1,6 +1,7 @@
 ---
 name: motion-design-systems
 description: Use when defining reusable motion principles, duration and easing tokens, transition patterns, animation choreography or interaction feedback across a product.
+failure_mode_format: hybrid
 ---
 
 # Motion Design Systems

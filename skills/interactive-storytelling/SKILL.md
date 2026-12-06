@@ -1,6 +1,7 @@
 ---
 name: interactive-storytelling
 description: Use when designing narrative product pages, scroll-led editorial experiences, interactive case studies or progressive visual explanations.
+failure_mode_format: hybrid
 ---
 
 # Interactive Storytelling

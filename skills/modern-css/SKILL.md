@@ -1,6 +1,7 @@
 ---
 name: modern-css
 description: Use when writing or refactoring CSS architecture, design tokens, layout systems, cascade strategy, responsive styling, themes or motion preferences.
+failure_mode_format: hybrid
 ---
 
 # Modern CSS Engineering

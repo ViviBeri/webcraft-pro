@@ -1,6 +1,7 @@
 ---
 name: javascript-performance
 description: Reduce JavaScript cost when bundles, hydration, main-thread work or third-party scripts delay loading and interaction.
+failure_mode_format: hybrid
 ---
 
 # JavaScript Performance

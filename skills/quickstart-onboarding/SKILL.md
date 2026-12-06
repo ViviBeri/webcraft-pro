@@ -1,6 +1,7 @@
 ---
 name: quickstart-onboarding
 description: Run a lightweight three-question onboarding for a new website or redesign, then create a standards-aligned design-direction.md before implementation. Use when a user wants to start a web project quickly or needs an initial design direction.
+failure_mode_format: hybrid
 ---
 
 # Quickstart Onboarding

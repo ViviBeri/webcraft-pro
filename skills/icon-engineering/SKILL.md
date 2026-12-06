@@ -1,6 +1,7 @@
 ---
 name: icon-engineering
 description: Use when selecting, authoring, integrating, styling or reviewing SVG icons, icon assets and icon-only controls in web interfaces.
+failure_mode_format: hybrid
 ---
 
 # Icon Engineering

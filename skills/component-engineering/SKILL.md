@@ -1,6 +1,7 @@
 ---
 name: component-engineering
 description: Use when creating, refactoring or reviewing reusable UI components, component APIs, composition patterns, interaction states or component tests.
+failure_mode_format: hybrid
 ---
 
 # Component Engineering

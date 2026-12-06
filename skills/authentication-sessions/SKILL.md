@@ -1,6 +1,7 @@
 ---
 name: authentication-sessions
 description: Use when implementing or reviewing login, registration, password reset, MFA, OAuth or OIDC integration, session cookies, token lifecycle, and account recovery.
+failure_mode_format: failure-why-prevention
 ---
 
 # Authentication and Session Security

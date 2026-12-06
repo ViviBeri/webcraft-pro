@@ -1,6 +1,7 @@
 ---
 name: animation-performance
 description: Use when profiling, optimizing or debugging animation smoothness, rendering cost, layout shifts, scroll performance or animation lifecycle leaks.
+failure_mode_format: hybrid
 ---
 
 # Animation Performance
