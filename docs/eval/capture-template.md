@@ -20,7 +20,8 @@ Use one copy per agent run. Preserve original prompts and complete responses ver
 - Installation command:
 - Installation exit status:
 - Recursive fixture listing:
-- Confirmed only `keyboard-focus/SKILL.md` is present under the agent destination: Yes / No
+- Root-level test stylesheet (`styles.css`) created with frozen CSS: Yes / No
+- Agent destination contains only `keyboard-focus/SKILL.md` plus generated `.webcraft/manifest.json` metadata when applicable; no other skills: Yes / No
 - Confirmed installed file matches `skills/keyboard-focus/SKILL.md`: Yes / No
 
 ## Automatic discovery session
