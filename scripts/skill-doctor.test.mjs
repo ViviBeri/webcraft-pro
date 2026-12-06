@@ -284,6 +284,23 @@ test("errors fail in default and strict modes; tool failures exit 2", async (t) 
   assert.equal(run(missingRoot, "--unknown").status, 2);
 });
 
+test("malformed skill structure fails validation with exit 1, not execution-failure exit 2", async (t) => {
+  const root = await fixture(t, {
+    alpha: skill("wrong-name", "A focused description for a malformed fixture skill."),
+  });
+
+  const result = run(root);
+  assert.equal(result.status, 1);
+  assert.match(result.stderr, /Existing skill validation failed/);
+  assert.match(result.stderr, /Skill name must match its directory/);
+  assert.doesNotMatch(result.stderr, /Unable to execute the existing skill validator/);
+
+  const jsonResult = run(root, "--json");
+  assert.equal(jsonResult.status, 1);
+  assert.equal(jsonResult.stdout, "");
+  assert.match(jsonResult.stderr, /Skill name must match its directory/);
+});
+
 test("--json output validates against the published JSON Schema", async (t) => {
   const root = await fixture(t, {
     alpha: skill("alpha", "Use this skill for a focused example workflow."),
