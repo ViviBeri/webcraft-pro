@@ -86,16 +86,31 @@ export async function analyzeSkills(root = REPOSITORY_ROOT) {
   if (result.error) {
     throw new Error("Unable to run the existing skill validator: " + result.error.message);
   }
-  if (result.status !== 0) {
-    const detail = result.stderr.trim() || result.stdout.trim() || ("exit code " + result.status);
-    throw new Error("Existing skill validation failed: " + detail);
-  }
-
   let validation;
   try {
     validation = JSON.parse(result.stdout);
   } catch (error) {
+    if (result.status !== 0) {
+      const detail = result.stderr.trim() || result.stdout.trim() || ("exit code " + result.status);
+      throw new Error("Unable to execute the existing skill validator: " + detail);
+    }
     throw new Error("Existing skill validator returned invalid JSON: " + error.message);
+  }
+
+  if (result.status !== 0) {
+    if (
+      validation &&
+      validation.valid === false &&
+      Array.isArray(validation.errors) &&
+      validation.errors.every((item) => typeof item === "string")
+    ) {
+      const detail = validation.errors.join("; ");
+      const error = new Error("Existing skill validation failed: " + detail);
+      error.exitCode = 1;
+      throw error;
+    }
+    const detail = result.stderr.trim() || ("exit code " + result.status);
+    throw new Error("Unable to execute the existing skill validator: " + detail);
   }
   if (!validation.valid || !Array.isArray(validation.skills)) {
     throw new Error("Existing skill validator returned an invalid metadata report.");
@@ -209,7 +224,7 @@ async function main() {
     report = await analyzeSkills(root);
   } catch (error) {
     console.error("Skill Doctor failed: " + error.message);
-    process.exitCode = 2;
+    process.exitCode = error.exitCode ?? 2;
     return;
   }
 
