@@ -143,9 +143,12 @@ From the repository root, run:
 ```bash
 npm run validate
 npm run test:installer
+npm run validate:consistency
+npm run validate:skill-count
+npm run validate:links
 ```
 
-Run the checks relevant to the files changed. Record exact commands and results. If a check is not run, state why; never infer success from a different workflow.
+Run the checks relevant to the files changed. For a new or removed skill, the consistency and catalog checks above are mandatory; for Markdown link changes, run the link checker. Record exact commands and results. If a check is not run, state why; never infer success from a different workflow.
 
 Before requesting review:
 
