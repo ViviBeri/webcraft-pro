@@ -49,6 +49,21 @@ A CSS baseline may use the prefers-reduced-motion: reduce media query to disable
 
 For GSAP, use one gsap.matchMedia() instance per relevant component or page scope, add the reduced-motion condition, and revert it during teardown. Avoid the deprecated ScrollTrigger.matchMedia() method.
 
+
+## Common AI failure mode
+
+**Failure:** An agent disables or removes animation for reduced-motion users but also removes the essential status, orientation, or feedback that the motion was communicating.
+
+**Why it matters:** Reduced motion should change how information is presented, not make information or functionality disappear. A user may no longer receive confirmation, understand a state transition, or locate the next step.
+
+**Symptoms:**
+- A success, error, loading, or selection state is communicated only by an animation that disappears.
+- The reduced-motion stylesheet hides an element rather than presenting its stable state.
+- A zero-duration animation leaves content in an intermediate or unintelligible state.
+- Changing the motion preference at runtime leaves stale styles, hidden content, or incorrect focus.
+
+**Prevention:** Identify whether each motion pattern is decorative or conveys essential information. Replace non-essential movement with a stable state or restrained alternative while preserving status, content, and controls. Keep meaningful content available before animation initialization, and test reduced motion both on initial load and when the preference changes during a session.
+
 ## Completion criteria
 
 The reduced-motion preference is respected, essential content and feedback remain available, focus remains stable, automatic movement is controllable where required, and the experience is tested with motion both enabled and reduced.

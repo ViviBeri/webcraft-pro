@@ -44,6 +44,21 @@ Include:
 
 Only test systems for which the requester has authority. Use non-production data and environments when possible. Avoid persistence, destructive payloads, credential harvesting, denial-of-service behavior or accessing real users' data.
 
+
+## Common AI failure mode
+
+**Failure:** An agent reports a scanner alert or suspicious code pattern as a confirmed vulnerability without reproducing the affected path, establishing reachability, or checking the exploit preconditions.
+
+**Why it matters:** Unverified findings distort severity and remediation priorities. Teams may spend time fixing unreachable code while an exploitable path remains undiscovered; false confidence can also undermine trust in the review.
+
+**Symptoms:**
+- The report repeats scanner severity without explaining application-specific impact.
+- No affected route, role, input path, build, or environment is identified.
+- A finding lacks a reproduction, evidence, or stated exploit preconditions.
+- Hypotheses and hardening recommendations are mixed with confirmed vulnerabilities.
+
+**Prevention:** Trace each candidate finding through the actual code path and trust boundary. Establish attacker prerequisites, reachability, affected data or operation, exposure, blast radius, and compensating controls. Reproduce safely in an authorized environment where possible. Label unresolved items as hypotheses or risks requiring verification, and keep scanner severity separate from the review's severity rationale.
+
 ## Completion criteria
 
 The review has explicit scope and authorization, findings are reproducible and prioritized, remediation owners are assigned, and residual risk is documented for release decision-makers.

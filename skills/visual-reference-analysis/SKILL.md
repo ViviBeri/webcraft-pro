@@ -95,3 +95,18 @@ Return a reference matrix with observation, inferred principle, proposed adaptat
 - [ ] No unlicensed assets or distinctive content are copied.
 - [ ] Responsive and accessibility constraints are included.
 - [ ] Verification claims match the evidence actually available.
+
+
+## Common AI failure mode
+
+**Failure:** An agent treats a static reference screenshot as evidence of hidden responsive behavior or interaction details, then copies those assumptions into the implementation.
+
+**Why it matters:** A screenshot captures one rendered state at one viewport. It cannot establish how a menu opens, how a layout reflows, what happens on keyboard focus, or how motion behaves. Unstated assumptions can produce a brittle or misleading translation.
+
+**Symptoms:**
+- The analysis describes hover, animation, breakpoints, or click behavior that is not visible in the supplied reference.
+- A single screenshot is treated as proof of the complete page structure or responsive system.
+- The implementation copies exact placement without accounting for different content, audience, or product identity.
+- Unverified inferences are recorded as requirements rather than hypotheses.
+
+**Prevention:** Record the reference type and viewport, then separate visible facts from interpretation. State explicitly which behaviors cannot be inferred from a static image. Translate only supported visual principles into an original composition tied to the target product, and mark responsive or interaction assumptions for confirmation and testing.

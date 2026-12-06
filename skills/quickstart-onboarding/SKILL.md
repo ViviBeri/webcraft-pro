@@ -81,6 +81,21 @@ After writing `design-direction.md`, stop before implementation:
 
 This is a real workflow gate, not a status message. Continue only after an unambiguous user approval.
 
+
+## Common AI failure mode
+
+**Failure:** An agent silently chooses a framework or motion preference during onboarding and proceeds as though the user had confirmed those choices.
+
+**Why it matters:** The onboarding choices determine the design direction and constrain later implementation. An unapproved assumption can send the project toward the wrong stack or interaction style and make the user review work they never requested.
+
+**Symptoms:**
+- A framework is selected without an answer or explicit delegation from the user.
+- Minimal or animated motion is assumed from the project type or the agent's preference.
+- `design-direction.md` records assumptions as confirmed user decisions.
+- Component implementation or dependency installation begins before the direction is explicitly approved.
+
+**Prevention:** Ask the defined onboarding questions together and accept concise or partial answers. Ask only for missing choices; if the user delegates a decision, record it as an assumption. Create the direction document from confirmed input and clearly marked open questions, then stop and request explicit approval before implementation or dependency changes.
+
 ## Completion criteria
 
 - [ ] The three onboarding questions have been answered or their assumptions are explicitly recorded.
