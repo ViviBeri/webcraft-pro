@@ -1,6 +1,7 @@
 ---
 name: responsive-engineering
 description: Use when implementing or auditing responsive layouts, mobile and tablet behavior, fluid typography, container queries, touch interactions or zoom and reflow support.
+failure_mode_format: hybrid
 ---
 
 # Responsive Engineering

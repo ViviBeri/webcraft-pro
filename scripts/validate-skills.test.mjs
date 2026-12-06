@@ -55,7 +55,7 @@ function runValidator(root, args = []) {
 }
 
 const validSkill = (name) =>
-  `---\nname: ${name}\ndescription: A sufficiently descriptive test skill for validation.\n---\n\n# Instructions\n\nFollow the test fixture instructions.\n`;
+  `---\nname: ${name}\ndescription: A sufficiently descriptive test skill for validation.\nfailure_mode_format: failure-why-prevention\n---\n\n# Instructions\n\nFollow the test fixture instructions.\n\n## Common AI failure mode\n\n**Failure:** Test fixture failure.\n\n**Why it matters:** Test fixture impact.\n\n**Prevention:** Test fixture prevention.\n`;
 
 test("accepts a valid skill and complete repository structure", async () => {
   const root = await createRepository({
@@ -93,6 +93,7 @@ test("JSON mode exposes validated metadata while default output remains byte-for
         file: "skills/example-skill/SKILL.md",
         name: "example-skill",
         description: "A sufficiently descriptive test skill for validation.",
+        failure_mode_format: "failure-why-prevention",
       }],
       errors: [],
     });
@@ -172,6 +173,63 @@ test("rejects a repository missing a required file", async () => {
     const result = runValidator(root);
     assert.equal(result.status, 1);
     assert.ok(result.stderr.includes(missingFile), result.stderr);
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+});
+
+test("accepts each supported failure_mode_format value", async (t) => {
+  for (const format of ["failure-why-prevention", "anti-pattern-symptoms-why-correction", "hybrid"]) {
+    await t.test(format, async () => {
+      const content = validSkill("example-skill").replace(
+        "failure_mode_format: failure-why-prevention",
+        `failure_mode_format: ${format}`,
+      );
+      const root = await createRepository({ skills: [{ directory: "example-skill", content }] });
+      try {
+        const result = runValidator(root);
+        assert.equal(result.status, 0, result.stderr);
+      } finally {
+        await rm(root, { recursive: true, force: true });
+      }
+    });
+  }
+});
+
+test("rejects a missing failure_mode_format field", async () => {
+  const content = validSkill("example-skill").replace("failure_mode_format: failure-why-prevention\n", "");
+  const root = await createRepository({ skills: [{ directory: "example-skill", content }] });
+  try {
+    const result = runValidator(root);
+    assert.equal(result.status, 1);
+    assert.match(result.stderr, /example-skill: Missing or empty failure_mode_format field/);
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+});
+
+test("rejects an unknown failure_mode_format value", async () => {
+  const content = validSkill("example-skill").replace(
+    "failure_mode_format: failure-why-prevention",
+    "failure_mode_format: unknown-format",
+  );
+  const root = await createRepository({ skills: [{ directory: "example-skill", content }] });
+  try {
+    const result = runValidator(root);
+    assert.equal(result.status, 1);
+    assert.match(result.stderr, /example-skill: Invalid failure_mode_format "unknown-format"/);
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+});
+
+test("rejects a missing Common AI failure mode heading", async () => {
+  const content = validSkill("example-skill").replace(/\n## Common AI failure mode[\s\S]*$/, "");
+  const root = await createRepository({ skills: [{ directory: "example-skill", content }] });
+  try {
+    const result = runValidator(root);
+    assert.equal(result.status, 1);
+    assert.match(result.stderr, /example-skill: Missing ## Common AI failure mode section/);
   } finally {
     await rm(root, { recursive: true, force: true });
   }

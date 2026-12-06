@@ -1,6 +1,7 @@
 ---
 name: performance-auditing
 description: Audit website loading and runtime performance when establishing a baseline, investigating regressions or preparing a performance-focused release review.
+failure_mode_format: hybrid
 ---
 
 # Performance Auditing

@@ -1,6 +1,7 @@
 ---
 name: gsap-fundamentals
 description: Use when authoring or refactoring GSAP tweens, timelines, staggered sequences, reusable animation functions or component-scoped animation lifecycles.
+failure_mode_format: hybrid
 ---
 
 # GSAP Fundamentals

@@ -1,6 +1,7 @@
 ---
 name: accessible-components
 description: Use when designing or implementing reusable accessible dialogs, menus, tabs, accordions, disclosures, comboboxes, and other interactive UI components.
+failure_mode_format: hybrid
 ---
 
 # Accessible Component Engineering

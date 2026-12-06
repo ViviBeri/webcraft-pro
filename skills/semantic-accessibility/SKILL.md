@@ -1,6 +1,7 @@
 ---
 name: semantic-accessibility
 description: Use when building or reviewing page structure, landmarks, headings, links, buttons, images, forms, tables, and accessible names in web interfaces.
+failure_mode_format: hybrid
 ---
 
 # Semantic Accessibility

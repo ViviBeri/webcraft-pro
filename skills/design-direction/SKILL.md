@@ -1,6 +1,7 @@
 ---
 name: design-direction
 description: Develop a distinctive, coherent visual direction for a website or web application. Use when planning a new interface, defining a design system, selecting typography and color, translating a brand brief into UI, or correcting an inconsistent visual language.
+failure_mode_format: anti-pattern-symptoms-why-correction
 ---
 
 # Design Direction
@@ -143,7 +144,7 @@ This gate applies even when the initial request mentions implementation: plannin
 
 ### Anti-pattern
 
-The agent produces a polished but interchangeable visual direction — familiar gradients, centered hero, repeated card grids, fashionable type — with no product-specific rationale behind those choices.
+The agent commits to a visual direction before implementation without justifying the design decisions against verified product facts, audience, content, and the primary task.
 
 ### Symptoms
 

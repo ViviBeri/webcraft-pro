@@ -1,6 +1,7 @@
 ---
 name: network-caching
 description: Improve network delivery when repeated requests, slow origins, large responses or poor cache policies affect page performance.
+failure_mode_format: failure-why-prevention
 ---
 
 # Network and Caching Performance

@@ -1,6 +1,7 @@
 ---
 name: frontend-architecture
 description: Use when planning, reviewing or changing a frontend application architecture, routing, rendering strategy, state ownership, data flow or project boundaries.
+failure_mode_format: hybrid
 ---
 
 # Frontend Architecture

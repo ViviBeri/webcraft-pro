@@ -1,6 +1,7 @@
 ---
 name: independent-review
 description: Review HTML prototypes, design systems and security-critical code from a fresh perspective before finalization. Use when a design or implementation needs an independent critique for template feel, accessibility regressions or missed security edge cases.
+failure_mode_format: hybrid
 ---
 
 # Independent Review

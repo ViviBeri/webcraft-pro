@@ -1,6 +1,7 @@
 ---
 name: document-head-seo
 description: Construct, review or repair an HTML document head for search discovery, social sharing, browser behavior and efficient critical-resource loading.
+failure_mode_format: hybrid
 ---
 
 # Document Head, SEO and Metadata

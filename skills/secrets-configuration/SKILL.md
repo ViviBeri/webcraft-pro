@@ -1,6 +1,7 @@
 ---
 name: secrets-configuration
 description: Use when managing API keys, credentials, signing keys, environment configuration, secret rotation, CI/CD variables, or preventing sensitive data exposure.
+failure_mode_format: failure-why-prevention
 ---
 
 # Secrets and Secure Configuration

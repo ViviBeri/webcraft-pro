@@ -1,6 +1,7 @@
 ---
 name: visual-reference-analysis
 description: Analyze supplied screenshots, design references, competitor pages or visual examples and translate useful observations into an original web interface direction. Use when a user provides reference images, asks to match a visual style, compares design options, or wants to extract layout, typography, color and interaction principles without copying another product.
+failure_mode_format: hybrid
 ---
 
 # Visual Reference Analysis

@@ -1,6 +1,7 @@
 ---
 name: keyboard-focus
 description: Use when implementing or reviewing keyboard navigation, focus visibility, dialogs, menus, composite widgets, focus order, and keyboard interaction patterns.
+failure_mode_format: failure-why-prevention
 ---
 
 # Keyboard and Focus Engineering

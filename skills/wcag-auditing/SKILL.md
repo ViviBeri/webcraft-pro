@@ -1,6 +1,7 @@
 ---
 name: wcag-auditing
 description: Use when evaluating or remediating a website against WCAG 2.2, planning an accessibility audit, or documenting conformance evidence and limitations.
+failure_mode_format: failure-why-prevention
 ---
 
 # WCAG Auditing

@@ -1,6 +1,7 @@
 ---
 name: accessibility-automation
 description: Use when adding automated accessibility checks to unit, component, browser, or CI tests with axe-core, Playwright, or equivalent tooling.
+failure_mode_format: failure-why-prevention
 ---
 
 # Accessibility Automation

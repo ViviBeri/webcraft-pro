@@ -1,6 +1,7 @@
 ---
 name: design-system-architecture
 description: Architect a maintainable, accessible design system for a website or product interface. Use when defining semantic design tokens, typography and spacing scales, component foundations, theme variants, documentation, or governance for a new or existing design system.
+failure_mode_format: failure-why-prevention
 ---
 
 # Design System Architecture

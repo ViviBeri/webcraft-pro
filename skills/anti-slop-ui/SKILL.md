@@ -1,6 +1,7 @@
 ---
 name: anti-slop-ui
 description: Audit and improve generic, repetitive or obviously template-generated web interfaces. Use when a page feels bland, interchangeable, over-decorated, visually inconsistent, or when an AI-generated UI needs a more intentional and product-specific design.
+failure_mode_format: anti-pattern-symptoms-why-correction
 ---
 
 # Anti-Slop UI
@@ -26,7 +27,7 @@ Describe the problem with evidence from the page. Avoid vague feedback such as "
 
 ## Common AI failure mode
 
-**Anti-pattern:** The agent produces a visually polished interface with no product-specific rationale — familiar gradients, uniform card grids, stock typography, and copy that could describe any company in the category — without checking whether those choices serve this product, audience, or task.
+**Anti-pattern:** The agent fails to identify and correct existing generic interface patterns that do not serve the product, audience, or task, leaving familiar gradients, uniform card grids, stock typography, or interchangeable copy in place.
 
 **Symptoms:**
 - Every section uses the same centered heading and three-card grid, regardless of content hierarchy.

@@ -1,6 +1,7 @@
 ---
 name: visual-design-review
 description: Review implemented web pages for visual quality, responsive behavior, accessibility and interaction defects using browser evidence or supplied screenshots. Use when validating a new page, reviewing a redesign, comparing implementation against a reference, or identifying visual regressions before release.
+failure_mode_format: hybrid
 ---
 
 # Visual Design Review

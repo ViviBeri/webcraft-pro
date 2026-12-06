@@ -1,6 +1,7 @@
 ---
 name: security-review
 description: Use when performing a pre-release security review, assessing an existing web application, prioritizing vulnerabilities, or producing a remediation and residual-risk report.
+failure_mode_format: hybrid
 ---
 
 # Application Security Review

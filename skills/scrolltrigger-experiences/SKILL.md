@@ -1,6 +1,7 @@
 ---
 name: scrolltrigger-experiences
 description: Use when building scroll-linked storytelling, pinned sections, scrubbed timelines, reveal sequences or other GSAP ScrollTrigger interactions.
+failure_mode_format: hybrid
 ---
 
 # ScrollTrigger Experiences

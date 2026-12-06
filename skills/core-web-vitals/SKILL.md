@@ -1,6 +1,7 @@
 ---
 name: core-web-vitals
 description: Diagnose and improve Core Web Vitals when evaluating real-user loading, responsiveness and visual stability across page templates and devices.
+failure_mode_format: failure-why-prevention
 ---
 
 # Core Web Vitals
