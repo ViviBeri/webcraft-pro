@@ -6,6 +6,13 @@
 
 <!-- State the problem and expected user or engineering outcome. -->
 
+## Compatibility impact
+
+<!-- State whether existing CLI users, installed skill consumers or downstream repositories are affected. Explicitly identify breaking changes; write 'None' only after checking. -->
+
+- Compatibility impact:
+- Breaking change: Yes / No
+
 ## Scope
 
 - [ ] Skill content
