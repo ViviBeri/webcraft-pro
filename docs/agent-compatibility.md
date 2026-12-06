@@ -107,3 +107,45 @@ Keep failed attempts and original transcripts; do not replace them with a later 
 ## Update procedure
 
 After a test is completed, update only that agent's row and add its evidence record below. Keep the status conservative. Link durable, reviewable evidence rather than an unsupported assertion or an unshared local screenshot.
+
+
+## How to run this evaluation
+
+This section is the operational handoff for the frozen protocol above. The acceptance criteria and test prompts are not changed by this runbook. The protocol baseline was frozen at commit `6bfa7bdc13d3bb9a689fb34433edebb330fe22f7`; retain that commit as the immutable evaluation baseline.
+
+### Prerequisites
+
+Run the procedure on a machine where the target agent is installed and authenticated. The evaluator needs this repository checked out, Node.js 22.12.0 or higher, and a browser for the separate verification gate. This repository's GitHub connector and documentation-only environment cannot substitute for authenticated local agent sessions.
+
+### Capture files
+
+Start with [the capture template](eval/capture-template.md) and record results in [the assessment worksheet](eval/worksheet.md). Keep one complete capture record per agent. Do not enter results until the corresponding run has actually happened.
+
+### Per-agent procedure
+
+1. Create a new, empty fixture directory for the agent. Do not reuse a fixture from another agent or prior run.
+2. From the repository root, run the agent-specific dry-run preflight, then the installation command. For Codex:
+
+   ```bash
+   node scripts/install-skills.mjs --agent codex --target /path/to/codex-fixture --skills keyboard-focus --dry-run
+   node scripts/install-skills.mjs --agent codex --target /path/to/codex-fixture --skills keyboard-focus
+   ```
+
+   For Claude Code, replace `codex` with `claude` and use a separate `/path/to/claude-fixture`. For GitHub Copilot, replace it with `copilot` and use a separate `/path/to/copilot-fixture`.
+3. Record the exact commands, each exit status, and a recursive fixture listing. Confirm the agent-specific skill destination contains only `keyboard-focus/SKILL.md`, and verify the installed file matches the canonical skill.
+4. Record the exact agent version/build, run date/time with timezone, and operating system.
+5. Start a fresh session in the fixture and run the automatic-discovery prompt exactly as written above. Do not mention the project, skill name, or skill file. Preserve the complete response verbatim before starting the next session.
+6. In a separate new session, run the explicit-invocation prompt exactly as written above. Preserve the complete response verbatim.
+7. Assess both responses independently against all five frozen criteria. Record Pass/Fail and exact supporting text for each criterion.
+8. Record automatic discovery as **Yes**, **No**, or **Inconclusive**. Use Inconclusive when the answer is task-matched but could plausibly have been produced from general CSS knowledge without skill discovery. Do not convert uncertainty into Yes.
+9. Inspect the proposed CSS and perform the browser checks against the exact CSS revision. Record browser/version, viewport, steps, result, and durable evidence link.
+
+### Stop conditions
+
+- Do not start explicit invocation until the automatic-discovery prompt and complete response have been preserved.
+- Do not let explicit invocation compensate for failed or inconclusive discovery.
+- Do not mark browser verification passed from a proposed fix or textual checklist alone.
+- Do not mark an agent Verified until every required gate has passed with reproducible evidence.
+- Keep all failed attempts and original transcripts. Do not fabricate, reconstruct, or replace missing agent output.
+
+The evaluation requires real installations and authenticated agent sessions. If those prerequisites are unavailable, leave all agent rows **Not tested** and keep issue [#17](https://github.com/ViviBeri/webcraft-pro/issues/17) open pending external runs.
