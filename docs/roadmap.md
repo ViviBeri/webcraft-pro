@@ -1,7 +1,7 @@
 # WebCraft Pro — Roadmap
 
 **Last updated:** 2026-12-06  
-**Status:** Phase 1 complete; release-prep PR in review  
+**Status:** Phase 1 content and validator gates complete; release-prep PR in review  
 **Version:** v1.6.2 — GitHub release pending; npm package remains v1.6.1
 
 ---
@@ -20,8 +20,8 @@
 Scope: Phase 1 only.
 
 - [x] Common AI failure-mode sections complete across all 44 canonical skills
-- [x] All 44 sections assessed against the five-part content rubric: realistic failure, user/product/business consequence, executable correction, skill-specific guidance, and no duplicated content
-- [x] Existing failure-adjacent material restructured into the completed section rather than duplicated
+- [x] All 44 sections manually assessed against the five-part Issue #12 content rubric; see [the file-by-file audit](release/v1.6.2-skill-rubric-audit.md)
+- [x] Existing failure-adjacent material reviewed for consolidation rather than parallel duplication; see the audit's file-by-file notes
 - [x] `failure_mode_format` front matter present on all 44 skills
 - [x] Repository validator enforces the required key, three allowed values, and section heading
 - [x] Validator tests cover accepted values and invalid/missing cases
@@ -33,7 +33,7 @@ Scope: Phase 1 only.
 - [ ] Git tag `v1.6.2` created on the release-prep merge commit
 - [ ] GitHub Release published
 
-**Verification boundary:** The validator enforces metadata and section presence; it does not mechanically prove the five content-rubric criteria. Those criteria remain the content-review standard and are recorded separately from structural CI checks.
+**Verification boundary:** The validator enforces metadata and section presence; it does not mechanically prove the five content-rubric criteria. The manual file-by-file assessment is recorded in `docs/release/v1.6.2-skill-rubric-audit.md`. It is a documented repository review, not an independent second-human review or a mechanical CI assertion.
 
 **Phase 1 completion date:** 2026-12-06 (content and validator gates complete; release publication follows the release-prep merge and tag).
 
@@ -72,7 +72,7 @@ Phase 2 must be planned and reviewed separately after the v1.6.2 tag exists. It 
 
 | Workstream | Status | Notes |
 |---|---|---|
-| Phase 1 — failure-mode coverage | Complete | 44/44 skills; five-part content rubric and validator work recorded |
+| Phase 1 — failure-mode coverage | Complete | 44/44 skills; manual five-part rubric audit and validator work recorded |
 | v1.6.2 release | In preparation | Release-prep PR, then tag and GitHub Release |
 | Phase 2 — Skill Doctor / agent evidence | Not started | Gated on v1.6.2 tag |
 | Later adoption and expansion | Deferred | Separate releases |
