@@ -87,7 +87,7 @@ Report security vulnerabilities privately using the instructions in `SECURITY.md
 
 ## Pull requests
 
-Use an imperative, specific title. Explain what changed, why it is needed, the scope, the verification performed and any known limitations. Keep one logical change per pull request. Complete the [pull request review checklist](.github/REVIEW_CHECKLIST.md) and use the [pull request template](.github/pull_request_template.md).
+Use an imperative, specific title. Explain what changed, why it is needed, the scope, the verification performed and any known limitations. Explicitly disclose compatibility impact for existing CLI users, installed skill consumers and downstream repositories; identify breaking changes rather than leaving reviewers to infer them. Keep one logical change per pull request. Complete the [pull request review checklist](.github/REVIEW_CHECKLIST.md) and use the [pull request template](.github/pull_request_template.md).
 
 ## Validation
 
@@ -98,9 +98,12 @@ From the repository root:
 ```bash
 npm run validate
 npm run test:installer
+npm run validate:consistency
+npm run validate:skill-count
+npm run validate:links
 ```
 
-Run both commands when your change affects skills or installer behavior. For documentation-only changes, run the checks relevant to the changed files and state clearly what was not run. These commands do not prove live third-party agent discovery or browser behavior; do not claim those results without separate evidence.
+Run the checks relevant to the changed files. When adding or removing a canonical skill, update the public inventory count in `README.md`, `docs/index.html`, `skills/README.md` and `package.json`, plus the relevant catalog and stage indexes. Run `npm run validate:consistency` and `npm run validate:skill-count` after inventory changes; run `npm run validate:links` after changing Markdown links. The `Validate Repository` workflow also runs these checks. State clearly what was not run. These commands do not prove live third-party agent discovery or browser behavior; do not claim those results without separate evidence.
 
 For CLI development, `npm link` can expose the local `webcraft` executable without publishing the package. Test installs only in an empty disposable project directory. Remove the development link with `npm unlink --global webcraft-pro` from the package directory when finished.
 
