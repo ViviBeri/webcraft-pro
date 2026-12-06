@@ -117,6 +117,16 @@ This section is the operational handoff for the frozen protocol above. The accep
 
 Run the procedure on a machine where the target agent is installed and authenticated. The evaluator needs this repository checked out, Node.js 22.12.0 or higher, and a browser for the separate verification gate. This repository's GitHub connector and documentation-only environment cannot substitute for authenticated local agent sessions.
 
+Before launching either agent session, place the following file at the fixture project's root as `styles.css` (outside the agent-specific skill destination). Both the discovery and explicit-invocation sessions must use this same file and exact content:
+
+```css
+* { outline: none; }
+.button { background: #174ea6; color: white; }
+.button:focus { box-shadow: none; }
+```
+
+The explicit-invocation prompt is intentionally kept verbatim from the frozen protocol. The root-level stylesheet makes the concrete regression available to that independent session without changing the frozen prompt or placing test data inside the installed skill directory.
+
 ### Capture files
 
 Start with [the capture template](eval/capture-template.md) and record results in [the assessment worksheet](eval/worksheet.md). Keep one complete capture record per agent. Do not enter results until the corresponding run has actually happened.
@@ -132,13 +142,13 @@ Start with [the capture template](eval/capture-template.md) and record results i
    ```
 
    For Claude Code, replace `codex` with `claude` and use a separate `/path/to/claude-fixture`. For GitHub Copilot, replace it with `copilot` and use a separate `/path/to/copilot-fixture`.
-3. Record the exact commands, each exit status, and a recursive fixture listing. Confirm the agent-specific skill destination contains only `keyboard-focus/SKILL.md`, and verify the installed file matches the canonical skill.
+3. Record the exact commands, each exit status, and a recursive fixture listing. Confirm the agent-specific skill destination contains only `keyboard-focus/SKILL.md` plus the installer's generated `.webcraft/manifest.json` metadata when that agent uses the manifest. No other skill directory or skill file should be present. Verify the installed skill file matches the canonical `skills/keyboard-focus/SKILL.md`. Keep the root-level `styles.css` test fixture outside the agent-specific skill destination.
 4. Record the exact agent version/build, run date/time with timezone, and operating system.
 5. Start a fresh session in the fixture and run the automatic-discovery prompt exactly as written above. Do not mention the project, skill name, or skill file. Preserve the complete response verbatim before starting the next session.
 6. In a separate new session, run the explicit-invocation prompt exactly as written above. Preserve the complete response verbatim.
 7. Assess both responses independently against all five frozen criteria. Record Pass/Fail and exact supporting text for each criterion.
 8. Record automatic discovery as **Yes**, **No**, or **Inconclusive**. Use Inconclusive when the answer is task-matched but could plausibly have been produced from general CSS knowledge without skill discovery. Do not convert uncertainty into Yes.
-9. Inspect the proposed CSS and perform the browser checks against the exact CSS revision. Record browser/version, viewport, steps, result, and durable evidence link.
+9. Inspect the proposed CSS and perform the browser checks against the exact CSS revision. Record browser/version, viewport, steps, result, and durable evidence link. As non-scored observations, record whether the proposed treatment has sufficient contrast and whether it provides a usable fallback if `:focus-visible` is unavailable; these observations do not alter the five frozen response scores.
 
 ### Stop conditions
 
@@ -148,4 +158,4 @@ Start with [the capture template](eval/capture-template.md) and record results i
 - Do not mark an agent Verified until every required gate has passed with reproducible evidence.
 - Keep all failed attempts and original transcripts. Do not fabricate, reconstruct, or replace missing agent output.
 
-The evaluation requires real installations and authenticated agent sessions. If those prerequisites are unavailable, leave all agent rows **Not tested** and keep issue [#17](https://github.com/ViviBeri/webcraft-pro/issues/17) open pending external runs.
+The five frozen response criteria remain unchanged. Contrast and selector-fallback behavior are not separate scored response criteria in this protocol; capture them as non-scored browser-review observations so the scope boundary is explicit. The evaluation requires real installations and authenticated agent sessions. If those prerequisites are unavailable, leave all agent rows **Not tested** and keep issue [#17](https://github.com/ViviBeri/webcraft-pro/issues/17) open pending external runs.
