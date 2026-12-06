@@ -46,7 +46,7 @@ Scope: Phase 1 only.
 **Next phase; do not start until v1.6.2 is tagged.**
 
 - [ ] Skill Doctor diagnostics and JSON output (#15)
-- [ ] Real-agent evaluation evidence for at least one supported agent (#17)
+- [ ] Real-agent evaluation evidence for at least one supported agent (#17) — harness and handoff shipped; execution blocked pending an external machine with authenticated agent runtimes
 - [ ] Extend diagnostics only where the evaluation evidence justifies it
 
 Phase 2 must be planned and reviewed separately after the v1.6.2 tag exists. It is not part of this release.
@@ -74,7 +74,7 @@ Phase 2 must be planned and reviewed separately after the v1.6.2 tag exists. It 
 |---|---|---|
 | Phase 1 — failure-mode coverage | Complete | 44/44 skills; manual five-part rubric audit and validator work recorded |
 | v1.6.2 release | In preparation | Release-prep PR, then tag and GitHub Release |
-| Phase 2 — Skill Doctor / agent evidence | Not started | Gated on v1.6.2 tag |
+| Phase 2 — Skill Doctor / agent evidence | Partially active | Skill Doctor work remains separately tracked; Unit 2 harness can ship, but real-agent runs are blocked on external runtimes |
 | Later adoption and expansion | Deferred | Separate releases |
 
 ---

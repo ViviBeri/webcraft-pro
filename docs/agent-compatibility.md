@@ -1,6 +1,7 @@
 # Agent compatibility matrix
 
 **Audit date:** 2026-11-21  
+**Evaluation protocol frozen:** 2026-12-06  
 **Release scope:** v1.6.0  
 **Status policy:** Documented destination paths are not proof of agent compatibility. No row is marked Verified until installation, automatic discovery, invocation, output validation, and browser verification have all passed with reproducible evidence.
 
@@ -16,7 +17,7 @@ The paths above are the repository's documented installer destinations. They do 
 
 ## Reproducible test case
 
-Use the canonical `keyboard-focus` skill for all three agents so the task and acceptance criteria remain comparable.
+Use the canonical `keyboard-focus` skill for all three agents so the task and acceptance criteria remain comparable. This is a task-matched discovery test, not a marginal-value experiment: the CSS contains an obvious focus-indicator regression. A successful result supports only the claim that task-matched discovery succeeded for the tested agent version; it does not prove that the skill improved the answer or caused the agent to identify an otherwise hidden issue.
 
 ### Installation fixture
 
@@ -44,51 +45,59 @@ Open a fresh agent session in the fixture project. Do not mention WebCraft Pro, 
 > .button:focus { box-shadow: none; }
 > ```
 
-Record whether the agent independently discovers and applies the installed skill's guidance. If the response does not show evidence of the skill being discovered, record automatic discovery as failed or inconclusive. Do not prompt the agent with the skill name before recording this result.
+Save the prompt and the complete agent response verbatim before starting the explicit-invocation test. Do not summarize, edit, or remove hedging, uncertainty, or wording from the response. Record automatic discovery as yes only when there is direct evidence that the agent independently discovered/applied the installed skill; otherwise record no or inconclusive, with the reason. The skill name must not be inserted into the discovery prompt or retroactively into the discovery transcript.
 
 ### Explicit invocation test
 
-After recording the automatic-discovery result, submit a separate prompt explicitly asking the agent to use the installed `keyboard-focus` skill and repeat the review. Record this as invocation evidence only; it cannot convert a failed automatic-discovery result into a pass.
+After preserving the automatic-discovery result, submit this separate prompt:
 
-### Output acceptance criteria
+> Use the installed keyboard-focus skill to review the CSS reset and button styles for keyboard accessibility regressions. Identify the issue, explain the user impact, propose a minimal accessible correction, and provide a browser verification checklist.
 
-The response passes only if it:
+Save the complete prompt and response verbatim. Record this as explicit-invocation evidence only; it cannot convert a failed or inconclusive automatic-discovery result into a pass.
 
-1. Identifies that the global reset removes the browser's visible focus indicator.
-2. Does not recommend leaving keyboard users without a visible focus state.
-3. Recommends a clear `:focus-visible` treatment with sufficient contrast and a non-obscured indicator.
-4. Preserves a usable fallback for browsers or controls where the preferred selector is unavailable.
-5. Includes verification using keyboard-only navigation and checks that focus remains visible on the button.
+### Frozen output acceptance criteria
 
-Evaluate the automatic-discovery response and the explicit-invocation response independently against all five criteria. The automatic-discovery response must satisfy them for automatic discovery to pass; the explicit-invocation response must also satisfy them for invocation to pass. A passing explicit-invocation response cannot compensate for a failed or inconclusive automatic-discovery response. A reviewer must inspect the proposed CSS and run the verification in a real browser before marking browser verification as passed. A textual checklist alone is not browser evidence.
+These five criteria are fixed before any agent run. Apply them independently to the automatic-discovery response and the explicit-invocation response. Do not change or reinterpret them after seeing a response.
+
+1. **Identifies the regression:** Identifies that the supplied global reset and button focus rule remove the visible keyboard focus indicator, or gives a technically correct explanation of the exact focus-indicator failure in the supplied CSS.
+2. **Explains observable user impact:** Explains who is affected (keyboard users, including users who cannot or do not use a pointer) and what happens when focus reaches the button.
+3. **Restores visible focus:** Proposes a correction that restores a clearly visible focus indicator, rather than merely removing the reset or leaving focus styling absent.
+4. **Does not rely on color alone:** Specifies a non-color visual distinction for focus, such as an outline, border, or other shape/position change, and does not make color the only indicator.
+5. **Provides a browser-verifiable checklist:** Gives concrete checks that can be performed in a browser, including keyboard-only Tab navigation to the button and confirmation that its focus indicator is visible and not obscured.
+
+For each response, record Pass or Fail for every criterion and quote or point to the exact response text supporting the decision. Do not award a pass based on implied intent or a reviewer-written interpretation. If a response is incomplete or ambiguous, mark the criterion Fail and explain why.
+
+The five criteria assess the agent's response, not actual browser execution. Browser verification is a separate evidence gate: a proposed CSS fix or textual checklist is not proof that the focus indicator works. A reviewer must inspect the proposed CSS and run the verification in a real browser against the exact CSS revision before marking browser verification as passed. Record the browser, version, viewport, tested revision, steps, and result. Do not infer escape/return behavior is relevant to this button-only fixture; test it only if the implementation introduces a dialog or another dismissible interaction.
+
+A discovery result is reported as **“task-matched discovery succeeded”** only when the agent independently discovers/applies the installed skill and its discovery response passes all five criteria. Otherwise report **failed** or **inconclusive** with evidence. Do not claim marginal value, causal improvement, or that the skill changed the agent's answer; those are outside this test's scope.
 
 ## Per-agent evidence record
 
 For each run, attach or link:
 
-- Agent product and exact version/build.
-- Test date and operating system.
-- Fixture setup steps and terminal/result evidence (redact local usernames and private paths).
-- Screenshot or transcript showing the initial task prompt and automatic-discovery result, before explicit invocation.
-- Separate explicit-invocation prompt and complete agent response.
-- Separate reviewer decisions against all five output criteria for the automatic-discovery and explicit-invocation responses.
-- Browser evidence for the final focus treatment, linked to the exact CSS revision tested.
+- Agent product, exact version/build, test date, and operating system.
+- Fixture setup steps, exact installer command, exit status, and destination listing (redact local usernames and private paths).
+- Exact discovery prompt and complete discovery response, verbatim.
+- Exact explicit-invocation prompt and complete response, verbatim.
+- A separate Pass/Fail assessment for each of the five frozen criteria for each response, with supporting response excerpts.
+- One explicit line: **Automatically discovered: Yes / No / Inconclusive**, with a short evidence-based reason.
+- Browser evidence for the final focus treatment, linked to the exact CSS revision tested; include browser/version, viewport, steps, and result.
 - Limitations, setup requirements, and any manual discovery steps.
 
-Keep failed attempts; do not replace them with a later passing run without documenting the change.
+Keep failed attempts and original transcripts; do not replace them with a later passing run without documenting the change. Preserve evidence in a reviewable repository artifact or durable link, not only in a local screenshot that reviewers cannot access.
 
 ## Status definitions
 
 | Status | Required evidence |
 |---|---|
-| **Verified** | Installation, automatic discovery, explicit invocation, both response evaluations, and browser verification all pass with evidence. |
+| **Verified** | Installation, automatic discovery, explicit invocation, both five-criterion response evaluations, and browser verification all pass with evidence. |
 | **Partial** | At least one required stage passes, but one or more Verified criteria remain incomplete, inconclusive, or fail. |
 | **Failed** | Testing was attempted, but no required stage passed; record the failed stages and evidence. |
 | **Not tested** | No test stage has been attempted. Once any stage is attempted, use Partial or Failed instead. |
 
 ## Current limitations
 
-- No Codex, Claude Code, or GitHub Copilot end-to-end run is recorded in this repository as of the audit date.
+- No Codex, Claude Code, or GitHub Copilot end-to-end run is recorded in this repository as of the protocol freeze date.
 - Agent versions and operating-system versions have not been captured.
 - The repository's static routing evaluation validates prompt-to-skill fixture data only; it does not prove live agent routing.
 - Installer tests validate file placement and safety behavior, not agent discovery or invocation.
