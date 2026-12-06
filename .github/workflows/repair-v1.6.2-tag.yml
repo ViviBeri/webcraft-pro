@@ -1,0 +1,50 @@
+name: Repair v1.6.2 annotated tag
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: repair-v1.6.2-annotated-tag
+  cancel-in-progress: false
+
+jobs:
+  repair-tag:
+    name: Create annotated v1.6.2 tag
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out release commit
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: 156eeff8a046cdc5404a313df56eb162c876b5d5
+          fetch-depth: 0
+          fetch-tags: true
+
+      - name: Verify release commit and replace lightweight tag
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          target="156eeff8a046cdc5404a313df56eb162c876b5d5"
+          tag="v1.6.2"
+          message="v1.6.2 — failure-mode coverage complete"
+
+          test "$(git rev-parse HEAD)" = "$target"
+          current="$(git rev-parse "$tag^{commit}")"
+          test "$current" = "$target"
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git tag --force --annotate "$tag" "$target" --message "$message"
+          test "$(git cat-file -t "refs/tags/$tag")" = "tag"
+          test "$(git rev-parse "$tag^{commit}")" = "$target"
+          test "$(git for-each-ref --format='%(contents)' "refs/tags/$tag")" = "$message"
+
+          git push --force origin "refs/tags/$tag"
+
+          echo "Annotated tag object: $(git rev-parse "refs/tags/$tag")"
+          echo "Peeled commit: $(git rev-parse "$tag^{commit}")"
+          echo "Tag message: $(git for-each-ref --format='%(contents)' "refs/tags/$tag")"
