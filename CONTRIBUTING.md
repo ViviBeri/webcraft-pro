@@ -1,108 +1,112 @@
 # Contributing to WebCraft Pro
 
-Thank you for contributing.
-
-We welcome improvements to design skills, frontend engineering, animation, accessibility, performance, security and testing.
+Thank you for contributing. We welcome focused improvements to design skills, frontend engineering, animation, accessibility, performance, security and testing.
 
 ## Contribution principles
 
-- Submit practical, technically accurate improvements.
-- Prefer reusable instructions over framework-specific assumptions.
-- Avoid unnecessary dependencies.
-- Include examples where they improve understanding.
-- Verify claims against authoritative documentation.
-- Respect the licenses of referenced projects.
-- Do not introduce secrets, credentials or private data.
+- Solve a clear, reproducible problem.
+- Keep canonical skills portable and agent-neutral.
+- Prefer actionable guidance over broad advice or framework-specific assumptions.
+- Avoid unnecessary dependencies and duplicated instructions.
+- Verify technical claims against authoritative sources.
+- Respect third-party licenses and attribution requirements.
+- Never commit credentials, secrets, private data or generated agent transcripts presented as real evidence.
 
-## Before submitting
+## Contribution workflow
 
-1. Check existing issues and pull requests.
-2. Identify the problem your change solves.
-3. Keep changes focused.
-4. Validate Markdown and skill metadata.
-5. Test relevant examples.
-6. Document important limitations.
+1. Check existing issues, pull requests and the skill index before starting.
+2. Identify the user or engineering outcome the change should improve.
+3. Inspect related skills, standards and stage guidance for overlap.
+4. Make the smallest complete change and update affected cross-references.
+5. Run the relevant validation and tests; record anything not run.
+6. Open a focused pull request using the repository template.
+7. Complete the [review checklist](.github/REVIEW_CHECKLIST.md) before requesting review.
 
-## Skill requirements
+## Authoring a skill
 
-Each skill must contain:
+A canonical skill lives at `skills/<kebab-case-name>/SKILL.md`. It must:
 
-- A `SKILL.md` file.
-- Valid YAML frontmatter.
-- A meaningful name and description.
-- Clear activation conditions.
-- Actionable instructions.
-- Verification requirements.
-- Relevant references where necessary.
+- Use the exact filename `SKILL.md`.
+- Start with valid YAML frontmatter containing `name`, `description` and `failure_mode_format`.
+- Use a lowercase kebab-case `name` that exactly matches the parent directory.
+- Describe both the task and the conditions that should activate the skill.
+- State the intended outcome and relevant constraints.
+- Provide an ordered, practical workflow with decision rules.
+- Include verification criteria and honest limitations.
+- Link to authoritative standards instead of duplicating long reference material.
+- Remain agent-neutral; do not create vendor-specific copies of the skill body.
+
+Read the complete [step-by-step skill authoring walkthrough](docs/adding-a-skill.md) before proposing a new skill.
+
+### Common AI failure-mode section
+
+Every skill must contain exactly one `## Common AI failure mode` section. It must describe one realistic mistake an AI agent could make while applying that particular skill, the concrete consequence, and an executable correction.
+
+Choose the format that best fits the skill and declare it in YAML frontmatter:
+
+| `failure_mode_format` | Required headings | Best fit |
+|---|---|---|
+| `failure-why-prevention` | **Failure**, **Why it matters**, **Prevention** | Implementation-facing skills with a clear mistake and corrective workflow |
+| `anti-pattern-symptoms-why-correction` | **Anti-pattern**, **Symptoms**, **Why it matters**, **Correction** | Creative, diagnostic or process-facing skills where observable symptoms help identify the pattern |
+| `hybrid` | A deliberate combination of the two structures | Only when both structures add distinct value without repeating the same guidance |
+
+The validator accepts these three exact values. Do not invent aliases or use a format that does not match the section structure.
+
+### Five-part content rubric
+
+Review every proposed failure-mode section against all five checks:
+
+1. **One realistic failure:** Names one identifiable agent mistake, not a vague category of poor quality.
+2. **Concrete consequence:** Explains the effect on users, product behavior, correctness, accessibility, performance, security or business outcomes.
+3. **Executable correction:** Gives a practical prevention, validation, recovery or correction action that an agent can follow.
+4. **Skill-specific guidance:** The section is distinctive to this skill and cannot be pasted into another skill unchanged.
+5. **No duplication:** Reuses and restructures existing failure-adjacent guidance instead of adding a parallel list or repeating instructions already present elsewhere in the skill.
+
+A section is not complete because it has the right headings. The content must satisfy all five checks.
+
+### Avoid parallel guidance
+
+Before adding a failure-mode section, inspect the entire skill for existing headings such as `Anti-patterns`, `Common failures`, `Common issues`, `Pitfalls` or symptom lists. If relevant material already exists, consolidate it into the single required section and remove the redundant heading. Preserve useful engineering logic; do not delete material merely to shorten the file.
+
+### Cross-references and indexes
+
+When a skill is added or its scope changes:
+
+- Add or update its entry in the correct category in `skills/README.md`.
+- Update a stage index only when the skill is part of that stage's curated map.
+- Link to relevant standards and authoritative references.
+- Update tests or validation only when the repository's actual behavior or contract changes.
+- Check links and references affected by a rename or moved file.
+- Do not update unrelated skills or roadmap items as part of a focused skill contribution.
 
 ## Security contributions
 
-Security recommendations must be supported by reliable sources.
-
-Do not introduce:
-
-- Hardcoded credentials.
-- Insecure authentication examples.
-- Unsafe shell execution.
-- Unverified security claims.
-- Vulnerable dependency configurations.
+Security recommendations must be supported by reliable, current sources. Do not introduce hardcoded credentials, insecure authentication examples, unsafe command execution, unverified security claims or vulnerable dependency configurations.
 
 Report security vulnerabilities privately using the instructions in `SECURITY.md`.
 
 ## Pull requests
 
-Use descriptive titles and explain:
+Use an imperative, specific title. Explain what changed, why it is needed, the scope, the verification performed and any known limitations. Explicitly disclose compatibility impact for existing CLI users, installed skill consumers and downstream repositories; identify breaking changes rather than leaving reviewers to infer them. Keep one logical change per pull request. Complete the [pull request review checklist](.github/REVIEW_CHECKLIST.md) and use the [pull request template](.github/pull_request_template.md).
 
-- What changed.
-- Why it changed.
-- How it was validated.
-- Any compatibility implications.
+## Validation
 
-Keep pull requests focused and reviewable.
+Use Node.js 22.12.0 or higher.
+
+From the repository root:
+
+```bash
+npm run validate
+npm run test:installer
+npm run validate:consistency
+npm run validate:skill-count
+npm run validate:links
+```
+
+Run the checks relevant to the changed files. When adding or removing a canonical skill, update numeric inventory claims where they actually appear (`README.md` and `docs/index.html` at present), add or remove the catalog row in `skills/README.md`, and update a stage index only when the skill belongs in that stage's curated map. Do not add a numeric count to `package.json` or `skills/README.md`; `validate:consistency` scans those locations only if a count claim exists (including the package description). Run `npm run validate:consistency` and `npm run validate:skill-count` after inventory changes; run `npm run validate:links` after changing Markdown links. The `Validate Repository` workflow also runs these checks. State clearly what was not run. These commands do not prove live third-party agent discovery or browser behavior; do not claim those results without separate evidence.
+
+For CLI development, `npm link` can expose the local `webcraft` executable without publishing the package. Test installs only in an empty disposable project directory. Remove the development link with `npm unlink --global webcraft-pro` from the package directory when finished.
 
 ## Licensing
 
 By contributing, you agree that your contributions are provided under the repository's MIT license, subject to applicable third-party licensing requirements.
-
-
-## Testing the CLI Locally
-
-Use Node.js 22.12.0 or higher.
-
-### Link the CLI into a local test environment
-
-From the WebCraft Pro repository root, run:
-
-```bash
-npm link
-```
-
-This creates a global development link to the current checkout and exposes the package's `webcraft` executable. It does not publish the package to npm. To test from a separate project, change that project's working directory and run:
-
-```bash
-webcraft install --agent claude
-```
-
-Use an empty disposable project directory so the installer test does not modify a real project. Repeat with `--agent codex` or `--agent copilot` when needed. To remove the global development link after testing, run `npm unlink --global webcraft-pro` from the package directory.
-
-### Run installer tests
-
-Run the installer's automated regression suite from the repository root:
-
-```bash
-npm run test:installer
-```
-
-This runs the Node.js test suite for argument parsing, selection, installation behavior, manifests, and safety cases. It does not prove that a third-party AI agent discovers or invokes an installed skill; record those as separate compatibility tests.
-
-Before opening a pull request, also run the relevant repository validation commands and report exactly which checks were run and their results.
-
-### Add a new skill
-
-1. Read the [skill format and authoring guidance](skills/README.md#format).
-2. Create `skills/<kebab-case-name>/SKILL.md` with YAML frontmatter containing `name` and `description`.
-3. Write task-specific activation conditions, actionable steps, verification criteria, and honest limitations.
-4. Add the skill to the appropriate category in `skills/README.md` and update any affected stage index or tests.
-5. Run the baseline repository validation with `npm run validate` and the installer regression suite with `npm run test:installer`. Run any additional checks relevant to the changed files. Include evidence and note checks that were not performed.
-
-Keep the canonical skill agent-neutral. Do not duplicate its contents into agent-specific directories.

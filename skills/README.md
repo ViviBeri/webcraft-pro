@@ -90,11 +90,12 @@ Each skill is a folder containing a SKILL.md with YAML frontmatter and task-spec
 Every skill must:
 
 - Use the exact filename SKILL.md.
-- Begin with YAML frontmatter containing name and description.
+- Begin with YAML frontmatter containing `name`, `description` and `failure_mode_format`.
 - Use a lowercase kebab-case name matching its parent directory.
 - Explain both capability and activation conditions in the description.
 - Provide actionable, concise instructions.
 - Include verification criteria and honest limitations.
+- Include exactly one `## Common AI failure mode` section that satisfies the five-part content rubric in [CONTRIBUTING.md](../CONTRIBUTING.md#common-ai-failure-mode-section).
 - Avoid unsafe or fabricated implementation guidance.
 
 ## Authoring approach
