@@ -72,5 +72,8 @@ jobs:
       - name: Validate routing evaluation corpus
         run: npm run validate:evals
 
+      - name: Test paired quality evaluation validator
+        run: npm run test:quality-eval
+
       - name: Test skill installer
         run: npm run test:installer

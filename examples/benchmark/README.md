@@ -24,4 +24,4 @@ These Markdown examples are explanatory source snippets; they are not currently 
 
 ## Future measurement
 
-See the benchmark/evaluation task in the root [TODO.md](../../TODO.md). A reproducible evaluator should use the same prompt, model, settings, application fixture, and test commands for both conditions, then report raw results and limitations.
+The paired evaluation protocol and record validator are now available in [evals/quality](../../evals/quality/). They define controlled skill-on/skill-off runs, versioned tasks, required metadata, comparable browser metrics, and limitations. The validator checks report structure only; it does not run a model or browser and does not claim measured results.

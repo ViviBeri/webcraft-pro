@@ -95,7 +95,7 @@ async function main() {
   const dir = path.resolve(options.outputDir);
   const reportPath = path.join(dir, "browser-check-report.json");
   const report = {
-    schemaVersion: 1, targetUrl: options.url, browser: "Chromium",
+    schemaVersion: 1, targetUrl: options.url, browser: "Chromium", browserVersion: chromium.version(),
     generatedAt: new Date().toISOString(), viewports: options.viewports, modes,
     checks: [], screenshots: [], summary: { passed: 0, failed: 0 },
   };

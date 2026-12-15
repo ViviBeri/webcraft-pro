@@ -44,7 +44,12 @@ This file is the repository's source of truth for the consolidated outstanding d
 
 ## Benchmarking and evaluation
 
-- [ ] Build a reproducible evaluation script that sends the same task prompt to a selected model with and without the relevant WebCraft Pro skills, renders or packages both outputs into the same test fixture, runs identical Playwright and axe-core checks, and reports comparable metrics (for example, violations, keyboard/focus failures, task completion, and run metadata). Record model/version, settings, prompt, repetitions, and limitations; do not present a single run as statistically conclusive.
+- [x] Add a versioned task corpus, paired-run record schema, and structural validator with tests.
+- [x] Add a provider-neutral paired browser runner that accepts already-generated skills-off/skills-on URLs, runs the same Chromium/axe/keyboard checks, preserves separate reports, and emits a validated record.
+- [ ] Add automated model-output generation or import orchestration while keeping provider credentials opt-in and outside committed artifacts.
+- [ ] Add reproducible fixture packaging/serving so both generated outputs can be tested under a controlled, identical origin and runtime.
+- [ ] Add a multi-pair aggregation report with per-pair comparisons, missing-run accounting, and explicit limitations; do not present a single run as statistically conclusive.
+- [ ] Complete and review real paired evaluations before publishing any claims about skill effectiveness.
 
 ## Existing documentation gaps
 

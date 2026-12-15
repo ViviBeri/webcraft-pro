@@ -1,0 +1,23 @@
+{
+  "evaluationId": "replace-with-unique-evaluation-id",
+  "taskId": "accessible-login-form",
+  "provider": "manual",
+  "model": "replace-with-exact-model-and-version",
+  "repositoryCommit": "replace-with-40-character-commit-sha",
+  "fixtureId": "accessible-login-form-fixture-v1",
+  "repetitionIndex": 1,
+  "settings": {
+    "temperature": 0,
+    "notes": "Record the exact shared generation settings."
+  },
+  "skillsOff": {
+    "url": "http://127.0.0.1:4173",
+    "taskCompleted": false,
+    "taskEvidence": "Replace with human review evidence before treating the result as complete."
+  },
+  "skillsOn": {
+    "url": "http://127.0.0.1:4174",
+    "taskCompleted": false,
+    "taskEvidence": "Replace with human review evidence before treating the result as complete."
+  }
+}
